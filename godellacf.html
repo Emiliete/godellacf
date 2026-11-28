@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segona Regional Valenta · Grupo 1 · Clasificación</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografía Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <!-- Sección 1: Clasificación oficial expandida a ancho y alto completos en la primera pantalla (15 equipos) -->
+  <section aria-label="Clasificación Segona Regional Valenta Grupo 1" class="min-h-screen w-full flex flex-col px-3 py-3 sm:px-6 sm:py-4">
+    <div class="w-full max-w-none flex-1 flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+      <div class="overflow-x-auto flex-1 flex flex-col">
+        <table class="min-w-full flex-1 h-full divide-y divide-slate-200 text-xs sm:text-sm md:text-base">
+          <thead class="bg-slate-900 text-slate-100 text-[11px] sm:text-xs md:text-sm uppercase tracking-wider">
+            <tr>
+              <th scope="col" class="py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold w-28 sm:w-36 whitespace-nowrap">Posición</th>
+              <th scope="col" class="py-3 px-4 sm:px-6 text-left font-semibold">Equipo</th>
+              <th scope="col" class="py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-semibold w-28 sm:w-36 whitespace-nowrap">Puntos</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">1</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">C.D. Amazonas Cóndor 'A'</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">16</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">2</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">Vinaròs C.F</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">15</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">3</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">Moncofa F.C.</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">15</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">4</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">Tavernes Blanques C.F. 'C'</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">13</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">5</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">Museros C.F. 'A'</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">12</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">6</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">Sp. Benimaclet C.F. 'A'</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">9</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">7</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">C.F. At. Gilet 'A'</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">9</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">8</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">C.F. Femení Cabanyal</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">8</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">9</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">C.E. Vila D'Onda</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">8</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">10</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">Sporttime Femení Vila-real C.F.</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">7</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">11</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">C.D. Serranos Valencia</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">5</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">12</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">Torrefiel Ath. C.E. 'A'</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">4</td>
+            </tr>
+            <!-- Fila 13 destacada: Godella C.F. 'A' -->
+            <tr class="bg-indigo-50/90 border-l-4 border-l-indigo-600 hover:bg-indigo-100/75 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-3.5 pr-3 sm:pl-5 sm:pr-4 text-center font-bold text-indigo-700">13</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-bold text-indigo-950">Godella C.F. 'A'</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-extrabold text-indigo-700">0</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">14</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">Estivella C.F.</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">0</td>
+            </tr>
+            <tr class="hover:bg-slate-50/90 transition-colors">
+              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500">15</td>
+              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900">Biensa C.F. 'A'</td>
+              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900">0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 2: 11 filas horizontales a ancho completo de las jugadoras del Godella C.F. 'A' -->
+  <section aria-label="Jugadoras Godella C.F. 'A'" class="w-full px-3 sm:px-6 pb-8">
+    <div id="players-grid" class="w-full flex flex-col gap-3 sm:gap-4">
+      <!-- Jugadora 01 -->
+      <article data-player-id="01" class="group w-full flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
+        <!-- Izquierda: Contenedor de foto expandido a toda la altura y sección izquierda de la fila con nombre en hover -->
+        <div tabindex="0" class="relative w-full md:w-52 lg:w-60 min-h-40 md:min-h-48 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <!-- Insertar aquí <img src="ruta/jugadora-01.jpg" alt="Jugadora 01" class="w-full h-full object-cover" /> cuando dispongas de la foto -->
+          <svg class="w-16 h-16 text-indigo-300 transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3">
+            <span class="text-sm font-semibold text-white tracking-tight">Jugadora 01</span>
+            <span class="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-indigo-800">#01</span>
+          </div>
+        </div>
+        <!-- Centro: Radar chart SVG (escala 0 a 10, por defecto 5 en cada atributo) -->
+        <div class="flex items-center justify-center shrink-0">
+          <svg class="radar-chart w-full h-auto max-w-[225px]" viewBox="0 0 220 185" role="img" aria-label="Radar de atributos de Jugadora 01"></svg>
+        </div>
+        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
+        <div class="attr-controls w-full md:flex-1 md:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 01"></div>
+      </article>
+
+      <!-- Jugadora 02 -->
+      <article data-player-id="02" class="group w-full flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
+        <!-- Izquierda: Contenedor de foto expandido a toda la altura y sección izquierda de la fila con nombre en hover -->
+        <div tabindex="0" class="relative w-full md:w-52 lg:w-60 min-h-40 md:min-h-48 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <!-- Insertar aquí <img src="ruta/jugadora-02.jpg" alt="Jugadora 02" class="w-full h-full object-cover" /> cuando dispongas de la foto -->
+          <svg class="w-16 h-16 text-indigo-300 transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3">
+            <span class="text-sm font-semibold text-white tracking-tight">Jugadora 02</span>
+            <span class="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-indigo-800">#02</span>
+          </div>
+        </div>
+        <!-- Centro: Radar chart SVG (escala 0 a 10, por defecto 5 en cada atributo) -->
+        <div class="flex items-center justify-center shrink-0">
+          <svg class="radar-chart w-full h-auto max-w-[225px]" viewBox="0 0 220 185" role="img" aria-label="Radar de atributos de Jugadora 02"></svg>
+        </div>
+        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
+        <div class="attr-controls w-full md:flex-1 md:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 02"></div>
+      </article>
+
+      <!-- Jugadora 03 -->
+      <article data-player-id="03" class="group w-full flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
+        <!-- Izquierda: Contenedor de foto expandido a toda la altura y sección izquierda de la fila con nombre en hover -->
+        <div tabindex="0" class="relative w-full md:w-52 lg:w-60 min-h-40 md:min-h-48 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <!-- Insertar aquí <img src="ruta/jugadora-03.jpg" alt="Jugadora 03" class="w-full h-full object-cover" /> cuando dispongas de la foto -->
+          <svg class="w-16 h-16 text-indigo-300 transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3">
+            <span class="text-sm font-semibold text-white tracking-tight">Jugadora 03</span>
+            <span class="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-indigo-800">#03</span>
+          </div>
+        </div>
+        <!-- Centro: Radar chart SVG (escala 0 a 10, por defecto 5 en cada atributo) -->
+        <div class="flex items-center justify-center shrink-0">
+          <svg class="radar-chart w-full h-auto max-w-[225px]" viewBox="0 0 220 185" role="img" aria-label="Radar de atributos de Jugadora 03"></svg>
+        </div>
+        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
+        <div class="attr-controls w-full md:flex-1 md:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 03"></div>
+      </article>
+
+      <!-- Jugadora 04 -->
+      <article data-player-id="04" class="group w-full flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
+        <!-- Izquierda: Contenedor de foto expandido a toda la altura y sección izquierda de la fila con nombre en hover -->
+        <div tabindex="0" class="relative w-full md:w-52 lg:w-60 min-h-40 md:min-h-48 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <!-- Insertar aquí <img src="ruta/jugadora-04.jpg" alt="Jugadora 04" class="w-full h-full object-cover" /> cuando dispongas de la foto -->
+          <svg class="w-16 h-16 text-indigo-300 transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3">
+            <span class="text-sm font-semibold text-white tracking-tight">Jugadora 04</span>
+            <span class="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-indigo-800">#04</span>
+          </div>
+        </div>
+        <!-- Centro: Radar chart SVG (escala 0 a 10, por defecto 5 en cada atributo) -->
+        <div class="flex items-center justify-center shrink-0">
+          <svg class="radar-chart w-full h-auto max-w-[225px]" viewBox="0 0 220 185" role="img" aria-label="Radar de atributos de Jugadora 04"></svg>
+        </div>
+        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
+        <div class="attr-controls w-full md:flex-1 md:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 04"></div>
+      </article>
+
+      <!-- Jugadora 05 -->
+      <article data-player-id="05" class="group w-full flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
+        <!-- Izquierda: Contenedor de foto expandido a toda la altura y sección izquierda de la fila con nombre en hover -->
+        <div tabindex="0" class="relative w-full md:w-52 lg:w-60 min-h-40 md:min-h-48 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <!-- Insertar aquí <img src="ruta/jugadora-05.jpg" alt="Jugadora 05" class="w-full h-full object-cover" /> cuando dispongas de la foto -->
+          <svg class="w-16 h-16 text-indigo-300 transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3">
+            <span class="text-sm font-semibold text-white tracking-tight">Jugadora 05</span>
+            <span class="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-indigo-800">#05</span>
+          </div>
+        </div>
+        <!-- Centro: Radar chart SVG (escala 0 a 10, por defecto 5 en cada atributo) -->
+        <div class="flex items-center justify-center shrink-0">
+          <svg class="radar-chart w-full h-auto max-w-[225px]" viewBox="0 0 220 185" role="img" aria-label="Radar de atributos de Jugadora 05"></svg>
+        </div>
+        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
+        <div class="attr-controls w-full md:flex-1 md:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 05"></div>
+      </article>
+
+      <!-- Jugadora 06 -->
+      <article data-player-id="06" class="group w-full flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
+        <!-- Izquierda: Contenedor de foto expandido a toda la altura y sección izquierda de la fila con nombre en hover -->
+        <div tabindex="0" class="relative w-full md:w-52 lg:w-60 min-h-40 md:min-h-48 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <!-- Insertar aquí <img src="ruta/jugadora-06.jpg" alt="Jugadora 06" class="w-full h-full object-cover" /> cuando dispongas de la foto -->
+          <svg class="w-16 h-16 text-indigo-300 transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3">
+            <span class="text-sm font-semibold text-white tracking-tight">Jugadora 06</span>
+            <span class="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-indigo-800">#06</span>
+          </div>
+        </div>
+        <!-- Centro: Radar chart SVG (escala 0 a 10, por defecto 5 en cada atributo) -->
+        <div class="flex items-center justify-center shrink-0">
+          <svg class="radar-chart w-full h-auto max-w-[225px]" viewBox="0 0 220 185" role="img" aria-label="Radar de atributos de Jugadora 06"></svg>
+        </div>
+        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
+        <div class="attr-controls w-full md:flex-1 md:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 06"></div>
+      </article>
+
+      <!-- Jugadora 07 -->
+      <article data-player-id="07" class="group w-full flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
+        <!-- Izquierda: Contenedor de foto expandido a toda la altura y sección izquierda de la fila con nombre en hover -->
+        <div tabindex="0" class="relative w-full md:w-52 lg:w-60 min-h-40 md:min-h-48 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <!-- Insertar aquí <img src="ruta/jugadora-07.jpg" alt="Jugadora 07" class="w-full h-full object-cover" /> cuando dispongas de la foto -->
+          <svg class="w-16 h-16 text-indigo-300 transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3">
+            <span class="text-sm font-semibold text-white tracking-tight">Jugadora 07</span>
+            <span class="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-indigo-800">#07</span>
+          </div>
+        </div>
+        <!-- Centro: Radar chart SVG (escala 0 a 10, por defecto 5 en cada atributo) -->
+        <div class="flex items-center justify-center shrink-0">
+          <svg class="radar-chart w-full h-auto max-w-[225px]" viewBox="0 0 220 185" role="img" aria-label="Radar de atributos de Jugadora 07"></svg>
+        </div>
+        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
+        <div class="attr-controls w-full md:flex-1 md:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 07"></div>
+      </article>
+
+      <!-- Jugadora 08 -->
+      <article data-player-id="08" class="group w-full flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
+        <!-- Izquierda: Contenedor de foto expandido a toda la altura y sección izquierda de la fila con nombre en hover -->
+        <div tabindex="0" class="relative w-full md:w-52 lg:w-60 min-h-40 md:min-h-48 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <!-- Insertar aquí <img src="ruta/jugadora-08.jpg" alt="Jugadora 08" class="w-full h-full object-cover" /> cuando dispongas de la foto -->
+          <svg class="w-16 h-16 text-indigo-300 transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3">
+            <span class="text-sm font-semibold text-white tracking-tight">Jugadora 08</span>
+            <span class="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-indigo-800">#08</span>
+          </div>
+        </div>
+        <!-- Centro: Radar chart SVG (escala 0 a 10, por defecto 5 en cada atributo) -->
+        <div class="flex items-center justify-center shrink-0">
+          <svg class="radar-chart w-full h-auto max-w-[225px]" viewBox="0 0 220 185" role="img" aria-label="Radar de atributos de Jugadora 08"></svg>
+        </div>
+        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
+        <div class="attr-controls w-full md:flex-1 md:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 08"></div>
+      </article>
+
+      <!-- Jugadora 09 -->
+      <article data-player-id="09" class="group w-full flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
+        <!-- Izquierda: Contenedor de foto expandido a toda la altura y sección izquierda de la fila con nombre en hover -->
+        <div tabindex="0" class="relative w-full md:w-52 lg:w-60 min-h-40 md:min-h-48 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <!-- Insertar aquí <img src="ruta/jugadora-09.jpg" alt="Jugadora 09" class="w-full h-full object-cover" /> cuando dispongas de la foto -->
+          <svg class="w-16 h-16 text-indigo-300 transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3">
+            <span class="text-sm font-semibold text-white tracking-tight">Jugadora 09</span>
+            <span class="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-indigo-800">#09</span>
+          </div>
+        </div>
+        <!-- Centro: Radar chart SVG (escala 0 a 10, por defecto 5 en cada atributo) -->
+        <div class="flex items-center justify-center shrink-0">
+          <svg class="radar-chart w-full h-auto max-w-[225px]" viewBox="0 0 220 185" role="img" aria-label="Radar de atributos de Jugadora 09"></svg>
+        </div>
+        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
+        <div class="attr-controls w-full md:flex-1 md:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 09"></div>
+      </article>
+
+      <!-- Jugadora 10 -->
+      <article data-player-id="10" class="group w-full flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
+        <!-- Izquierda: Contenedor de foto expandido a toda la altura y sección izquierda de la fila con nombre en hover -->
+        <div tabindex="0" class="relative w-full md:w-52 lg:w-60 min-h-40 md:min-h-48 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <!-- Insertar aquí <img src="ruta/jugadora-10.jpg" alt="Jugadora 10" class="w-full h-full object-cover" /> cuando dispongas de la foto -->
+          <svg class="w-16 h-16 text-indigo-300 transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3">
+            <span class="text-sm font-semibold text-white tracking-tight">Jugadora 10</span>
+            <span class="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-indigo-800">#10</span>
+          </div>
+        </div>
+        <!-- Centro: Radar chart SVG (escala 0 a 10, por defecto 5 en cada atributo) -->
+        <div class="flex items-center justify-center shrink-0">
+          <svg class="radar-chart w-full h-auto max-w-[225px]" viewBox="0 0 220 185" role="img" aria-label="Radar de atributos de Jugadora 10"></svg>
+        </div>
+        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
+        <div class="attr-controls w-full md:flex-1 md:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 10"></div>
+      </article>
+
+      <!-- Jugadora 11 -->
+      <article data-player-id="11" class="group w-full flex flex-col md:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
+        <!-- Izquierda: Contenedor de foto expandido a toda la altura y sección izquierda de la fila con nombre en hover -->
+        <div tabindex="0" class="relative w-full md:w-52 lg:w-60 min-h-40 md:min-h-48 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <!-- Insertar aquí <img src="ruta/jugadora-11.jpg" alt="Jugadora 11" class="w-full h-full object-cover" /> cuando dispongas de la foto -->
+          <svg class="w-16 h-16 text-indigo-300 transition-transform duration-300 group-hover:scale-105 group-focus-within:scale-105" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+          </svg>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 flex items-end justify-between p-3">
+            <span class="text-sm font-semibold text-white tracking-tight">Jugadora 11</span>
+            <span class="rounded-md bg-white/90 px-2 py-0.5 text-[11px] font-bold text-indigo-800">#11</span>
+          </div>
+        </div>
+        <!-- Centro: Radar chart SVG (escala 0 a 10, por defecto 5 en cada atributo) -->
+        <div class="flex items-center justify-center shrink-0">
+          <svg class="radar-chart w-full h-auto max-w-[225px]" viewBox="0 0 220 185" role="img" aria-label="Radar de atributos de Jugadora 11"></svg>
+        </div>
+        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
+        <div class="attr-controls w-full md:flex-1 md:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 11"></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Lógica de radar chart SVG, JSON base, persistencia compartida en Firestore con fallback a localStorage y límite de 1 ajuste por atributo por carga de página -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    (function initGodellaRadarApp() {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const STORAGE_KEY = 'godella_valenta_radar_values_v1';
+      const SHARED_DOC_ID = 'godella_cf_a_radar_stats';
+      const ATTRIBUTES = [
+        { key: 'aceleracion', label: 'Aceleración' },
+        { key: 'pase', label: 'Pase' },
+        { key: 'tecnica', label: 'Técnica' },
+        { key: 'juego_limpio', label: 'Juego limpio' },
+        { key: 'disparo', label: 'Disparo' }
+      ];
+      const MIN_VALUE = 0;
+      const MAX_VALUE = 10;
+      const DEFAULT_VALUE = 5;
+      const CENTER_X = 110;
+      const CENTER_Y = 96;
+      const RADIUS = 54;
+      const GRID_LEVELS = [2.5, 5, 7.5, 10];
+
+      // Estructura JSON dedicada con los valores iniciales (5/10) de las 11 jugadoras del Godella C.F. 'A'
+      const RADAR_CONFIG_JSON = {
+        club: "Godella C.F. 'A'",
+        scale: {
+          min: MIN_VALUE,
+          max: MAX_VALUE,
+          default: DEFAULT_VALUE
+        },
+        players: {
+          "01": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
+          "02": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
+          "03": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
+          "04": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
+          "05": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
+          "06": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
+          "07": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
+          "08": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
+          "09": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
+          "10": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
+          "11": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 }
+        }
+      };
+
+      // Registro en memoria exclusivo de esta carga de página: { [playerId]: { [attrKey]: boolean } }
+      const usedInSession = {};
+      const playerRenderers = {};
+
+      let dbInstance = null;
+      let sharedDocRef = null;
+      let currentUser = null;
+      let isFirestoreReady = false;
+
+      function clampScore(value, fallback = DEFAULT_VALUE) {
+        const num = Number(value);
+        if (!Number.isFinite(num)) return fallback;
+        return Math.max(MIN_VALUE, Math.min(MAX_VALUE, Math.round(num)));
+      }
+
+      function createDefaultScores() {
+        const scores = {};
+        ATTRIBUTES.forEach((attr) => {
+          scores[attr.key] = DEFAULT_VALUE;
+        });
+        return scores;
+      }
+
+      function cloneScoresFromJson() {
+        const scoresByPlayer = {};
+        const jsonPlayers =
+          RADAR_CONFIG_JSON && typeof RADAR_CONFIG_JSON.players === 'object'
+            ? RADAR_CONFIG_JSON.players
+            : {};
+
+        for (let i = 1; i <= 11; i += 1) {
+          const id = String(i).padStart(2, '0');
+          const basePlayer = jsonPlayers[id] && typeof jsonPlayers[id] === 'object' ? jsonPlayers[id] : {};
+          const playerScores = {};
+          ATTRIBUTES.forEach((attr) => {
+            playerScores[attr.key] = clampScore(basePlayer[attr.key], DEFAULT_VALUE);
+          });
+          scoresByPlayer[id] = playerScores;
+        }
+        return scoresByPlayer;
+      }
+
+      function mergeScoresFromPayload(baseData, payload) {
+        if (!payload || typeof payload !== 'object') return;
+        const sourcePlayers =
+          payload.players && typeof payload.players === 'object' ? payload.players : payload;
+
+        Object.keys(baseData).forEach((playerId) => {
+          if (sourcePlayers[playerId] && typeof sourcePlayers[playerId] === 'object') {
+            ATTRIBUTES.forEach((attr) => {
+              if (Object.prototype.hasOwnProperty.call(sourcePlayers[playerId], attr.key)) {
+                baseData[playerId][attr.key] = clampScore(
+                  sourcePlayers[playerId][attr.key],
+                  baseData[playerId][attr.key]
+                );
+              }
+            });
+          }
+        });
+      }
+
+      function loadLocalScores() {
+        const data = cloneScoresFromJson();
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return data;
+          const parsed = JSON.parse(raw);
+          mergeScoresFromPayload(data, parsed);
+        } catch (error) {
+          // Usar valores JSON por defecto ante error de acceso o parseo
+        }
+        return data;
+      }
+
+      function syncJsonAndLocalStorage(data) {
+        if (RADAR_CONFIG_JSON && typeof RADAR_CONFIG_JSON.players === 'object') {
+          Object.keys(data).forEach((playerId) => {
+            if (!RADAR_CONFIG_JSON.players[playerId]) {
+              RADAR_CONFIG_JSON.players[playerId] = createDefaultScores();
+            }
+            ATTRIBUTES.forEach((attr) => {
+              RADAR_CONFIG_JSON.players[playerId][attr.key] = clampScore(data[playerId][attr.key]);
+            });
+          });
+        }
+
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(RADAR_CONFIG_JSON));
+        } catch (error) {
+          // Ignorar errores de almacenamiento del navegador
+        }
+      }
+
+      async function persistSharedScores(data) {
+        syncJsonAndLocalStorage(data);
+        if (!isFirestoreReady || !currentUser || !sharedDocRef) return;
+
+        try {
+          await setDoc(
+            sharedDocRef,
+            {
+              club: "Godella C.F. 'A'",
+              players: RADAR_CONFIG_JSON.players,
+              updatedAt: Date.now()
+            },
+            { merge: true }
+          );
+        } catch (error) {
+          // Fallback local ya guardado; no interrumpir la interfaz
+        }
+      }
+
+      function createSvgElement(tag, attrs = {}) {
+        const el = document.createElementNS(SVG_NS, tag);
+        Object.entries(attrs).forEach(([key, val]) => {
+          el.setAttribute(key, String(val));
+        });
+        return el;
+      }
+
+      function getRadarCoordinate(index, totalAxes, value, maxVal, radius) {
+        const angle = -Math.PI / 2 + (2 * Math.PI * index) / totalAxes;
+        const r = (clampScore(value) / maxVal) * radius;
+        return {
+          x: CENTER_X + r * Math.cos(angle),
+          y: CENTER_Y + r * Math.sin(angle)
+        };
+      }
+
+      function formatPolygonPoints(points) {
+        return points.map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
+      }
+
+      function renderRadarChart(svgEl, playerLabel, playerScores) {
+        if (!svgEl) return;
+        const values = ATTRIBUTES.map((attr) => clampScore(playerScores[attr.key]));
+        svgEl.innerHTML = '';
+        svgEl.setAttribute(
+          'aria-label',
+          `Radar de atributos de ${playerLabel}: ` +
+            ATTRIBUTES.map((attr, idx) => `${attr.label} ${values[idx]}/10`).join(', ')
+        );
+
+        // Anillos pentagonales de referencia (escala 0 a 10)
+        GRID_LEVELS.forEach((level) => {
+          const ringPoints = ATTRIBUTES.map((_, idx) =>
+            getRadarCoordinate(idx, ATTRIBUTES.length, level, MAX_VALUE, RADIUS)
+          );
+          svgEl.appendChild(
+            createSvgElement('polygon', {
+              points: formatPolygonPoints(ringPoints),
+              fill: level === MAX_VALUE ? '#f8fafc' : 'none',
+              stroke: level === MAX_VALUE ? '#cbd5e1' : '#e2e8f0',
+              'stroke-width': level === MAX_VALUE ? '1.1' : '0.8',
+              'stroke-dasharray': level < MAX_VALUE ? '2,2' : 'none'
+            })
+          );
+        });
+
+        // Líneas de eje desde el centro hasta el límite 10
+        ATTRIBUTES.forEach((_, idx) => {
+          const axisEnd = getRadarCoordinate(idx, ATTRIBUTES.length, MAX_VALUE, MAX_VALUE, RADIUS);
+          svgEl.appendChild(
+            createSvgElement('line', {
+              x1: CENTER_X,
+              y1: CENTER_Y,
+              x2: axisEnd.x.toFixed(1),
+              y2: axisEnd.y.toFixed(1),
+              stroke: '#cbd5e1',
+              'stroke-width': '0.8'
+            })
+          );
+        });
+
+        // Área y contorno del rendimiento actual
+        const valuePoints = values.map((val, idx) =>
+          getRadarCoordinate(idx, ATTRIBUTES.length, val, MAX_VALUE, RADIUS)
+        );
+        svgEl.appendChild(
+          createSvgElement('polygon', {
+            points: formatPolygonPoints(valuePoints),
+            fill: 'rgba(79, 70, 229, 0.24)',
+            stroke: '#4f46e5',
+            'stroke-width': '1.6',
+            'stroke-linejoin': 'round'
+          })
+        );
+
+        // Marcadores en cada vértice del polígono actual
+        valuePoints.forEach((pt) => {
+          svgEl.appendChild(
+            createSvgElement('circle', {
+              cx: pt.x.toFixed(1),
+              cy: pt.y.toFixed(1),
+              r: '2.4',
+              fill: '#4338ca',
+              stroke: '#ffffff',
+              'stroke-width': '0.9'
+            })
+          );
+        });
+
+        // Etiquetas de los 5 atributos alrededor del radar
+        ATTRIBUTES.forEach((attr, idx) => {
+          const labelPos = getRadarCoordinate(
+            idx,
+            ATTRIBUTES.length,
+            MAX_VALUE + 2.35,
+            MAX_VALUE,
+            RADIUS
+          );
+          let textAnchor = 'middle';
+          if (labelPos.x < CENTER_X - 8) textAnchor = 'end';
+          else if (labelPos.x > CENTER_X + 8) textAnchor = 'start';
+
+          const dy =
+            labelPos.y < CENTER_Y - RADIUS * 0.7
+              ? '-1'
+              : labelPos.y > CENTER_Y + RADIUS * 0.7
+                ? '5'
+                : '2';
+
+          const labelEl = createSvgElement('text', {
+            x: labelPos.x.toFixed(1),
+            y: labelPos.y.toFixed(1),
+            dy,
+            'text-anchor': textAnchor,
+            fill: '#334155',
+            'font-size': '7.6',
+            'font-weight': '600'
+          });
+          labelEl.textContent = attr.label;
+          svgEl.appendChild(labelEl);
+        });
+      }
+
+      const allScores = loadLocalScores();
+      syncJsonAndLocalStorage(allScores);
+
+      function refreshAllPlayers() {
+        Object.keys(playerRenderers).forEach((playerId) => {
+          playerRenderers[playerId]();
+        });
+      }
+
+      document.querySelectorAll('article[data-player-id]').forEach((card) => {
+        const playerId = card.getAttribute('data-player-id');
+        const playerLabel = `Jugadora ${playerId}`;
+        const radarSvg = card.querySelector('svg.radar-chart');
+        const controlsBox = card.querySelector('.attr-controls');
+
+        if (!allScores[playerId]) {
+          allScores[playerId] = createDefaultScores();
+        }
+        usedInSession[playerId] = {};
+
+        const controlRefs = {};
+
+        function refreshPlayerCard() {
+          const playerScores = allScores[playerId];
+          renderRadarChart(radarSvg, playerLabel, playerScores);
+
+          ATTRIBUTES.forEach((attr) => {
+            const score = clampScore(playerScores[attr.key]);
+            const alreadyUsed = Boolean(usedInSession[playerId][attr.key]);
+            const ref = controlRefs[attr.key];
+            if (!ref) return;
+
+            ref.scoreText.textContent = `${score}/${MAX_VALUE}`;
+
+            const disableMinus = alreadyUsed || score <= MIN_VALUE;
+            const disablePlus = alreadyUsed || score >= MAX_VALUE;
+
+            ref.minusBtn.disabled = disableMinus;
+            ref.plusBtn.disabled = disablePlus;
+            ref.minusBtn.setAttribute('aria-disabled', String(disableMinus));
+            ref.plusBtn.setAttribute('aria-disabled', String(disablePlus));
+          });
+        }
+
+        playerRenderers[playerId] = refreshPlayerCard;
+
+        controlsBox.innerHTML = '';
+
+        ATTRIBUTES.forEach((attr) => {
+          const row = document.createElement('div');
+          row.className =
+            'flex items-center justify-between gap-2 rounded-lg bg-slate-50/90 border border-slate-200/80 px-2.5 py-1 text-xs';
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'font-medium text-slate-700 truncate';
+          nameSpan.textContent = attr.label;
+
+          const rightControls = document.createElement('div');
+          rightControls.className = 'flex items-center gap-1.5 shrink-0';
+
+          const minusBtn = document.createElement('button');
+          minusBtn.type = 'button';
+          minusBtn.className =
+            'w-5 h-5 rounded-md border border-slate-300 bg-white text-slate-700 font-bold leading-none flex items-center justify-center hover:bg-slate-100 active:scale-95 transition disabled:opacity-35 disabled:cursor-not-allowed disabled:pointer-events-none';
+          minusBtn.textContent = '-';
+          minusBtn.setAttribute('aria-label', `Restar 1 a ${attr.label} de ${playerLabel}`);
+
+          const scoreText = document.createElement('span');
+          scoreText.className = 'w-9 text-center font-bold text-indigo-800 tabular-nums';
+          scoreText.textContent = `${clampScore(allScores[playerId][attr.key])}/${MAX_VALUE}`;
+
+          const plusBtn = document.createElement('button');
+          plusBtn.type = 'button';
+          plusBtn.className =
+            'w-5 h-5 rounded-md border border-indigo-200 bg-indigo-50 text-indigo-700 font-bold leading-none flex items-center justify-center hover:bg-indigo-100 active:scale-95 transition disabled:opacity-35 disabled:cursor-not-allowed disabled:pointer-events-none';
+          plusBtn.textContent = '+';
+          plusBtn.setAttribute('aria-label', `Sumar 1 a ${attr.label} de ${playerLabel}`);
+
+          function handleStep(delta) {
+            if (usedInSession[playerId][attr.key]) return;
+            const current = clampScore(allScores[playerId][attr.key]);
+            const updated = clampScore(current + delta);
+            if (updated === current) return;
+
+            allScores[playerId][attr.key] = updated;
+            usedInSession[playerId][attr.key] = true;
+            refreshPlayerCard();
+            void persistSharedScores(allScores);
+          }
+
+          minusBtn.addEventListener('click', () => handleStep(-1));
+          plusBtn.addEventListener('click', () => handleStep(1));
+
+          controlRefs[attr.key] = { minusBtn, plusBtn, scoreText };
+
+          rightControls.appendChild(minusBtn);
+          rightControls.appendChild(scoreText);
+          rightControls.appendChild(plusBtn);
+
+          row.appendChild(nameSpan);
+          row.appendChild(rightControls);
+          controlsBox.appendChild(row);
+        });
+
+        refreshPlayerCard();
+      });
+
+      async function initSharedFirestoreSync() {
+        try {
+          if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+            return;
+          }
+          const firebaseConfig =
+            typeof __firebase_config === 'string'
+              ? JSON.parse(__firebase_config)
+              : __firebase_config;
+          if (!firebaseConfig || !firebaseConfig.apiKey) {
+            return;
+          }
+
+          const appId =
+            typeof __app_id !== 'undefined' && __app_id ? __app_id : 'godella-valenta-app';
+          const app = initializeApp(firebaseConfig);
+          const auth = getAuth(app);
+          dbInstance = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(auth);
+          }
+
+          currentUser = auth.currentUser;
+          if (!currentUser) return;
+
+          sharedDocRef = doc(
+            dbInstance,
+            'artifacts',
+            appId,
+            'public',
+            'data',
+            'godella_radar_players',
+            SHARED_DOC_ID
+          );
+          isFirestoreReady = true;
+
+          const existingSnap = await getDoc(sharedDocRef);
+          if (existingSnap.exists()) {
+            mergeScoresFromPayload(allScores, existingSnap.data());
+            syncJsonAndLocalStorage(allScores);
+            refreshAllPlayers();
+          } else {
+            await persistSharedScores(allScores);
+          }
+
+          onSnapshot(
+            sharedDocRef,
+            (snapshot) => {
+              if (!snapshot.exists()) return;
+              mergeScoresFromPayload(allScores, snapshot.data());
+              syncJsonAndLocalStorage(allScores);
+              refreshAllPlayers();
+            },
+            () => {
+              // Mantener sincronización local ante error de suscripción en tiempo real
+            }
+          );
+        } catch (error) {
+          isFirestoreReady = false;
+        }
+      }
+
+      void initSharedFirestoreSync();
+    })();
+  </script>
+</body>
+</html>
