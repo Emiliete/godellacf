@@ -21,6 +21,9 @@ if (!response.ok) {
 const html = await response.text();
 const $ = cheerio.load(html);
 
+console.log("Tables count:", $("table").length);
+console.log("HTML preview:", html.replace(/\s+/g, " ").slice(0, 1200));
+
 const table = $("table").filter((_, el) => $(el).find("tbody tr").length >= 10).first();
 const targetTable = table.length ? table : $("table").first();
 
