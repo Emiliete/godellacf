@@ -36,66 +36,100 @@ function normalizeHeader(raw, idx) {
   const clean = String(raw ?? "").replace(/\s+/g, " ").trim();
   if (!clean) return `col_${idx}`;
   if (/^pos(posición)?$/i.test(clean)) return "Pos";
+  if (/^(pts|ptos|puntos)$/i.test(clean)) return "PTS";
   return clean;
 }
 
 function extractFullTableFromHtml(html) {
   const $ = cheerio.load(html);
-  const targetTable = $("table").first();
-  if (!targetTable.length) return { headers: [], teams: [] };
+  const candidates = [];
 
-  const rawHeaders = targetTable
-    .find("thead tr th, tr th")
-    .map((_, el) => $(el).text().replace(/\s+/g, " ").trim())
-    .get();
+  $("table").each((idx, tbl) => {
+    const $tbl = $(tbl);
+    const rawHeaders = $tbl
+      .find("thead tr th, tr th")
+      .map((_, el) => $(el).text().replace(/\s+/g, " ").trim())
+      .get();
 
-  const headers = rawHeaders.map((h, idx) => normalizeHeader(h, idx));
+    const headers = rawHeaders.map((h, cIdx) => normalizeHeader(h, cIdx));
+    const lowerHeaders = headers.map((h) => h.toLowerCase());
 
-  let posCol = headers.findIndex((h) => /^(pos|puesto|#puesto|posición)$/i.test(h));
-  let teamCol = headers.findIndex((h) => /^(equipo|club)$/i.test(h));
-  let ptsCol = headers.findIndex((h) => /^(pts|ptos|puntos)$/i.test(h));
+    // Descartar tablas de disciplina / tarjetas
+    const isDisciplineTable = lowerHeaders.some((h) =>
+      /^(am\.?|doble|roja|por partido)$/.test(h)
+    );
+    if (isDisciplineTable) return;
 
-  if (posCol === -1) posCol = 0;
-  if (teamCol === -1) teamCol = 1;
-  if (ptsCol === -1) ptsCol = 2;
+    const posCol = lowerHeaders.findIndex((h) =>
+      /^(pos|puesto|#puesto|posición)$/.test(h)
+    );
+    const teamCol = lowerHeaders.findIndex((h) => /^(equipo|club)$/.test(h));
+    const ptsCol = lowerHeaders.findIndex((h) => /^(pts|ptos|puntos)$/.test(h));
+    const pjCol = lowerHeaders.findIndex((h) => /^pj$/.test(h));
 
-  const teams = [];
+    // Exigimos columna PTS real y que no sea PJ
+    if (ptsCol === -1 || ptsCol === pjCol) return;
 
-  targetTable.find("tr").each((_, tr) => {
-    const tds = $(tr).find("td");
-    if (tds.length < 3) return;
+    const safePosCol = posCol >= 0 ? posCol : 0;
+    const safeTeamCol = teamCol >= 0 ? teamCol : 1;
 
-    const pos = parseNumber($(tds[posCol]).text());
-    const team = $(tds[teamCol]).text().replace(/\s+/g, " ").trim();
-    const points = parseNumber($(tds[ptsCol]).text());
+    const teams = [];
 
-    if (Number.isNaN(pos) || pos < 1 || pos > 25 || !team || Number.isNaN(points)) {
-      return;
+    $tbl.find("tr").each((_, tr) => {
+      const tds = $(tr).find("td");
+      if (tds.length <= Math.max(safePosCol, safeTeamCol, ptsCol)) return;
+
+      const pos = parseNumber($(tds[safePosCol]).text());
+      const team = $(tds[safeTeamCol]).text().replace(/\s+/g, " ").trim();
+      const points = parseNumber($(tds[ptsCol]).text());
+
+      if (Number.isNaN(pos) || pos < 1 || pos > 25 || !team || Number.isNaN(points)) {
+        return;
+      }
+
+      const rowData = {};
+      tds.each((cIdx, td) => {
+        const key = headers[cIdx] || `col_${cIdx}`;
+        const val = $(td).text().replace(/\s+/g, " ").trim();
+        rowData[key] = val;
+      });
+
+      teams.push({
+        pos,
+        team,
+        points,
+        columns: rowData
+      });
+    });
+
+    if (teams.length === 0) return;
+
+    teams.sort((a, b) => a.pos - b.pos);
+
+    let score = teams.length;
+    if (idx === 0) score += 300;
+    if (lowerHeaders.some((h) => /quedan|recorrido|máx\.?|max\.?/.test(h))) {
+      score += 300;
+    }
+    if (!lowerHeaders.includes("pj") && !lowerHeaders.includes("dg")) {
+      score += 200;
     }
 
-    const rowData = {};
-    tds.each((cIdx, td) => {
-      const key = headers[cIdx] || `col_${cIdx}`;
-      const val = $(td).text().replace(/\s+/g, " ").trim();
-      rowData[key] = val;
+    const visibleHeaders = headers.filter((h, cIdx) => {
+      if (cIdx >= 6 && /^col_\d+$/.test(h)) return false;
+      return true;
     });
 
-    teams.push({
-      pos,
-      team,
-      points,
-      columns: rowData
+    candidates.push({
+      idx,
+      score,
+      headers: visibleHeaders,
+      teams
     });
   });
 
-  teams.sort((a, b) => a.pos - b.pos);
-
-  const visibleHeaders = headers.filter((h, idx) => {
-    if (idx >= 6 && !h.trim()) return false;
-    return true;
-  });
-
-  return { headers: visibleHeaders, teams };
+  candidates.sort((a, b) => b.score - a.score);
+  return candidates[0] || { headers: [], teams: [] };
 }
 
 let headers = [];
@@ -113,7 +147,7 @@ for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
   }
 
   if (attempt < MAX_ATTEMPTS) {
-    console.warn(`Intento ${attempt}/${MAX_ATTEMPTS} sin filas en t0; reintentando...`);
+    console.warn(`Intento ${attempt}/${MAX_ATTEMPTS} sin tabla válida de PTS; reintentando...`);
     await sleep(1500);
   }
 }
@@ -124,7 +158,7 @@ console.log("Resumen PTS:", teams.map((t) => `${t.pos}:${t.points}`).join(" | ")
 
 if (teams.length === 0) {
   console.warn(
-    "No se encontraron filas en t0 tras los reintentos; se conserva ranking.json anterior sin fallar."
+    "No se encontró tabla válida de PTS tras los reintentos; se conserva ranking.json anterior sin fallar."
   );
   process.exit(0);
 }
