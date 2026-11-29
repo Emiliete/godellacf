@@ -21,22 +21,37 @@ if (!response.ok) {
 const html = await response.text();
 const $ = cheerio.load(html);
 
-const tables = $("table");
-console.log("Tables count:", tables.length);
+const table = $("table").first();
+const teams = [];
 
-tables.each((tIdx, tbl) => {
-  const $tbl = $(tbl);
-  const rows = $tbl.find("tr");
-  const ths = $tbl.find("th").map((_, el) => $(el).text().replace(/\s+/g, " ").trim()).get();
-  const sampleRowTexts = [];
+table.find("tr").each((_, tr) => {
+  const tds = $(tr).find("td");
+  if (tds.length < 3) return;
 
-  rows.slice(0, 3).each((_, r) => {
-    const cells = $(r).find("th, td").map((_, c) => $(c).text().replace(/\s+/g, " ").trim()).get();
-    sampleRowTexts.push(cells.join(" | "));
-  });
+  const pos = Number.parseInt($(tds[0]).text().replace(/\D+/g, ""), 10);
+  const team = $(tds[1]).text().replace(/\s+/g, " ").trim();
+  const points = Number.parseInt($(tds[2]).text().replace(/[^\d-]/g, ""), 10);
 
-  console.log(`--- Tabla ${tIdx} (tr: ${rows.length}, th: [${ths.join(", ")}]) ---`);
-  sampleRowTexts.forEach((txt, rIdx) => {
-    console.log(`  fila ${rIdx}: ${txt}`);
-  });
+  if (!Number.isNaN(pos) && pos >= 1 && pos <= 15 && team && !Number.isNaN(points)) {
+    teams.push({ pos, team, points });
+  }
 });
+
+teams.sort((a, b) => a.pos - b.pos);
+
+console.log(`Equipos extraídos: ${teams.length}`);
+console.log("Resumen PTS:", teams.map((t) => `${t.pos}:${t.points}`).join(" | "));
+
+if (teams.length === 0) {
+  throw new Error("No se pudieron extraer equipos de la Tabla 0.");
+}
+
+const payload = {
+  competition: "Segona Regional Valenta · Grupo 1 (FFCV)",
+  season: "2026/2027",
+  updatedAt: new Date().toISOString(),
+  teams
+};
+
+await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+console.log(`Actualizado ${OUTPUT_PATH} con ${teams.length} equipos.`);
