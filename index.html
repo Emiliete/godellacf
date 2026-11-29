@@ -3,362 +3,311 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Godella C.F. 'A' · Segona Regional Valenta (G1)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Godella C.F. 'A' — Clasificación y Plantilla</title>
   <style>
-    html, body {
-      background-color: #fdfcf8;
-      color: #1e293b;
-      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    :root {
+      --bg: #f6f8f7;
+      --card-bg: #ffffff;
+      --border: #e2e8e4;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --accent-bg: #eef7f0;
+      --accent-text: #1b6b3a;
+      --godella-bg: #fff8c5;
+      --godella-border: #eab308;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .header-card {
+      background: var(--accent-bg);
+      border: 1px solid #cce7d3;
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .competition-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      color: #111827;
+    }
+
+    .updated-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    thead th {
+      background: #f9fafb;
+      color: #374151;
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f0f2f1;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover {
+      background: #f9fbfa;
+    }
+
+    tbody tr.highlight-godella {
+      background: var(--godella-bg);
+      font-weight: 700;
+    }
+
+    tbody tr.highlight-godella:hover {
+      background: #fef39e;
+    }
+
+    tbody tr.highlight-godella td:first-child {
+      border-left: 4px solid var(--godella-border);
+      padding-left: 10px;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pos-col {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      width: 64px;
+    }
+
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #fcfdfc;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-link {
+      color: var(--accent-text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    .status-msg {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
     }
   </style>
 </head>
-<body class="bg-[#fdfcf8] text-slate-800 antialiased">
-  <!-- PRIMERA PANTALLA: CLASIFICACIÓN 15 EQUIPOS -->
-  <section class="flex flex-col bg-[#fdfcf8] px-4 max-w-6xl mx-auto space-y-2">
-    <header class="flex flex-wrap items-baseline justify-between gap-2 border-b border-emerald-200/80 pb-2 bg-[#f0fdf4] px-3 py-2 rounded-lg">
+<body>
+  <div class="container">
+    <div class="header-card">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-          Segona Regional Valenta · Grupo 1 (FFCV) · Temporada 2026/2027
-        </p>
-        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-800">
-          Godella C.F. 'A' — Clasificación y Plantilla
-        </h1>
+        <div id="competitionLabel" class="competition-meta">
+          SEGONA REGIONAL VALENTA · GRUPO 1 (FFCV) · TEMPORADA 2026/2027
+        </div>
+        <h1>Godella C.F. 'A' — Clasificación y Plantilla</h1>
       </div>
-      <div id="ranking-meta" class="text-xs text-slate-600">
-        Fuente: Clasificación local por defecto
+      <div id="updatedLabel" class="updated-meta">
+        ranking.json · Cargando...
       </div>
-    </header>
-
-    <div class="my-2 overflow-x-auto rounded-lg border border-slate-200/90 bg-[#ffffff]">
-      <table class="w-full text-left border-collapse text-xs sm:text-sm bg-[#ffffff]">
-        <thead>
-          <tr class="bg-[#eef6f1] text-slate-800 border-b border-emerald-200/80">
-            <th class="py-1.5 px-3 w-14 text-center font-bold">Pos</th>
-            <th class="py-1.5 px-3 font-bold">Equipo</th>
-            <th class="py-1.5 px-3 w-20 text-right font-bold">Pts</th>
-          </tr>
-        </thead>
-        <tbody id="ranking-tbody" class="divide-y divide-slate-100 bg-[#ffffff]"></tbody>
-      </table>
     </div>
 
-    <footer class="flex items-center justify-between text-xs text-slate-600 pt-1 bg-[#f8fafc] px-3 py-2 rounded-lg border border-slate-200/70">
-      <span>Fila 13 destacada: <strong>Godella C.F. 'A'</strong></span>
-      <a href="#jugadoras" class="font-semibold text-emerald-700 hover:underline">
-        Ver jugadoras y radares ↓
-      </a>
-    </footer>
-  </section>
-
-  <!-- SECCIÓN JUGADORAS -->
-  <section id="jugadoras" class="bg-[#fdfcf8] px-4 py-8 max-w-6xl mx-auto space-y-4">
-    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-emerald-200/80 pb-3 bg-[#f0fdf4] px-4 py-3 rounded-lg">
-      <h2 class="text-xl font-extrabold text-slate-800">Jugadoras · Radar SVG</h2>
-      <span id="squad-meta" class="text-xs text-slate-600">Fuente plantilla: Datos locales por defecto</span>
+    <div class="table-card">
+      <div id="rankingContainer" class="status-msg">
+        Cargando clasificación...
+      </div>
+      <div class="footer-bar">
+        <span id="highlightSummary">Fila destacada: Godella C.F. 'A'</span>
+        <a href="#plantilla" class="footer-link">Ver jugadoras y radares ↓</a>
+      </div>
     </div>
-
-    <div id="players-container" class="space-y-3 bg-[#fdfcf8]"></div>
-  </section>
+  </div>
 
   <script>
-    // =========================================================================
-    // UTILIDAD DE FORMATO: NOMBRE Y APELLIDOS EN MINÚSCULAS CON INICIAL MAYÚSCULA
-    // =========================================================================
-    const LOWERCASE_WORDS = new Set(["de", "del", "la", "las", "los", "y", "e", "i"]);
-
-    function formatTitleCaseName(rawName) {
-      const cleaned = String(rawName || "").replace(/\s+/g, " ").trim();
-      if (!cleaned) return "";
-
-      return cleaned
-        .toLocaleLowerCase("es-ES")
-        .split(" ")
-        .map((word, idx) => {
-          if (!word) return "";
-          return word
-            .split("-")
-            .map((part, pIdx) => {
-              if (!part) return "";
-              if (idx > 0 && pIdx === 0 && LOWERCASE_WORDS.has(part)) {
-                return part;
-              }
-              return part.charAt(0).toLocaleUpperCase("es-ES") + part.slice(1);
-            })
-            .join("-");
-        })
-        .join(" ");
-    }
-
-    // =========================================================================
-    // 1. CLASIFICACIÓN (15 EQUIPOS) + CARGA DESDE ./ranking.json
-    // =========================================================================
-    const DEFAULT_TEAMS = [
-      { pos: 1, team: "C.F. Històrics de València", points: 34 },
-      { pos: 2, team: "C.D. Serranos 'B'", points: 31 },
-      { pos: 3, team: "Mislata C.F. 'B'", points: 29 },
-      { pos: 4, team: "Sporting Benimaclet C.F.", points: 27 },
-      { pos: 5, team: "C.F. Cracks", points: 25 },
-      { pos: 6, team: "Patacona C.F. 'B'", points: 23 },
-      { pos: 7, team: "C.D. Zafranar", points: 21 },
-      { pos: 8, team: "Unión Imposibles Beteró", points: 19 },
-      { pos: 9, team: "C.F. E-1 Valencia 'B'", points: 17 },
-      { pos: 10, team: "C.D. Malilla", points: 15 },
-      { pos: 11, team: "C.F. Campanar 'B'", points: 13 },
-      { pos: 12, team: "C.D. Monte-Sión", points: 11 },
-      { pos: 13, team: "Godella C.F. 'A'", points: 9 },
-      { pos: 14, team: "C.F. Torre Levante 'B'", points: 7 },
-      { pos: 15, team: "C.D.F.B. La Eliana 'B'", points: 5 }
-    ];
-
-    function renderRanking(teams, updatedAt = null, sourceLabel = "Clasificación local por defecto") {
-      const tbody = document.getElementById("ranking-tbody");
-      const metaEl = document.getElementById("ranking-meta");
-      const list = Array.isArray(teams) && teams.length > 0 ? teams.slice(0, 15) : DEFAULT_TEAMS;
-
-      tbody.innerHTML = list.map((row, idx) => {
-        const posNum = Number(row.pos) || (idx + 1);
-        const isGodella = posNum === 13 || /godella/i.test(String(row.team || ""));
-        const rowClass = isGodella
-          ? "bg-[#fef9c3] font-extrabold text-emerald-900 ring-1 ring-inset ring-emerald-300"
-          : (idx % 2 === 0 ? "bg-[#ffffff] text-slate-800" : "bg-[#f8fafc] text-slate-800");
-
-        return `
-          <tr class="${rowClass}">
-            <td class="py-1.5 px-3 text-center tabular-nums">${posNum}</td>
-            <td class="py-1.5 px-3">${escapeHtml(String(row.team ?? ""))}</td>
-            <td class="py-1.5 px-3 text-right tabular-nums">${Number(row.points) || 0}</td>
-          </tr>
-        `;
-      }).join("");
-
-      if (updatedAt) {
-        const parsed = new Date(updatedAt);
-        const formatted = Number.isNaN(parsed.getTime()) ? updatedAt : parsed.toLocaleString("es-ES");
-        metaEl.textContent = `${sourceLabel} · Actualizado: ${formatted}`;
-      } else {
-        metaEl.textContent = sourceLabel;
-      }
-    }
-
-    async function syncRankingFromJson() {
-      renderRanking(DEFAULT_TEAMS, null, "Clasificación local por defecto");
-      try {
-        const response = await fetch("./ranking.json", { cache: "no-store" });
-        if (!response.ok) return;
-        const data = await response.json();
-        if (Array.isArray(data?.teams) && data.teams.length === 15) {
-          renderRanking(data.teams, data.updatedAt, "ranking.json");
-        }
-      } catch (err) {
-        console.warn("No se pudo cargar ./ranking.json; se mantiene la clasificación local.", err);
-      }
-    }
-
-    // =========================================================================
-    // 2. JUGADORAS · RADAR SVG (340x230, CENTRO 170,122, RADIO 62) + ./squad.json
-    // =========================================================================
-    const ATTRIBUTES = ["RIT", "TIR", "PAS", "REG", "DEF"];
-    const STORAGE_KEY = "godella_valenta_radar_values_v1";
-
-    const EXTERNAL_RADAR_CONFIG = (() => {
-      if (typeof window.RADAR_CONFIG_JSON === "string") {
-        try { return JSON.parse(window.RADAR_CONFIG_JSON); } catch (_) { return null; }
-      }
-      if (window.RADAR_CONFIG_JSON && typeof window.RADAR_CONFIG_JSON === "object") {
-        return window.RADAR_CONFIG_JSON;
-      }
-      return null;
-    })();
-
-    const DEFAULT_PLAYERS = [
-      { id: "p01", dorsal: 1, name: "Jugadora 01", role: "POR", stats: { RIT: 68, TIR: 52, PAS: 72, REG: 60, DEF: 82 } },
-      { id: "p02", dorsal: 2, name: "Jugadora 02", role: "LD",  stats: { RIT: 78, TIR: 58, PAS: 74, REG: 73, DEF: 79 } },
-      { id: "p03", dorsal: 3, name: "Jugadora 03", role: "DFC", stats: { RIT: 70, TIR: 50, PAS: 71, REG: 64, DEF: 84 } },
-      { id: "p04", dorsal: 4, name: "Jugadora 04", role: "DFC", stats: { RIT: 72, TIR: 54, PAS: 73, REG: 66, DEF: 83 } },
-      { id: "p05", dorsal: 5, name: "Jugadora 05", role: "LI",  stats: { RIT: 79, TIR: 61, PAS: 75, REG: 75, DEF: 77 } },
-      { id: "p06", dorsal: 6, name: "Jugadora 06", role: "MCD", stats: { RIT: 74, TIR: 65, PAS: 82, REG: 77, DEF: 78 } },
-      { id: "p07", dorsal: 7, name: "Jugadora 07", role: "ED",  stats: { RIT: 85, TIR: 76, PAS: 77, REG: 84, DEF: 56 } },
-      { id: "p08", dorsal: 8, name: "Jugadora 08", role: "MC",  stats: { RIT: 76, TIR: 72, PAS: 85, REG: 81, DEF: 70 } },
-      { id: "p09", dorsal: 9, name: "Jugadora 09", role: "DC",  stats: { RIT: 82, TIR: 86, PAS: 70, REG: 79, DEF: 48 } },
-      { id: "p10", dorsal: 10, name: "Jugadora 10", role: "MCO", stats: { RIT: 80, TIR: 79, PAS: 84, REG: 86, DEF: 55 } },
-      { id: "p11", dorsal: 11, name: "Jugadora 11", role: "EI",  stats: { RIT: 86, TIR: 75, PAS: 76, REG: 85, DEF: 54 } }
-    ];
-
-    function clampStat(v) {
-      const n = Number(v);
-      if (Number.isNaN(n)) return 50;
-      return Math.max(1, Math.min(99, Math.round(n)));
-    }
-
-    function loadInitialPlayers() {
-      let savedMap = null;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) savedMap = JSON.parse(raw);
-      } catch (_) {
-        savedMap = null;
-      }
-
-      return DEFAULT_PLAYERS.map((p) => {
-        const fromExternal = EXTERNAL_RADAR_CONFIG && EXTERNAL_RADAR_CONFIG[p.id];
-        const fromStorage = savedMap && savedMap[p.id];
-        const merged = { ...p.stats };
-
-        for (const attr of ATTRIBUTES) {
-          if (fromStorage && typeof fromStorage[attr] !== "undefined") {
-            merged[attr] = clampStat(fromStorage[attr]);
-          }
-          if (fromExternal && typeof fromExternal[attr] !== "undefined") {
-            merged[attr] = clampStat(fromExternal[attr]);
-          }
-        }
-        return { ...p, name: formatTitleCaseName(p.name), stats: merged };
+    function formatUpdatedDate(isoString) {
+      if (!isoString) return "";
+      const date = new Date(isoString);
+      if (Number.isNaN(date.getTime())) return isoString;
+      return date.toLocaleString("es-ES", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
       });
     }
 
-    let playersState = loadInitialPlayers();
-
-    function radarPoint(index, value, maxRadius = 62) {
-      const cx = 170;
-      const cy = 122;
-      const angle = -Math.PI / 2 + (index * 2 * Math.PI) / ATTRIBUTES.length;
-      const r = (clampStat(value) / 100) * maxRadius;
-      return {
-        x: cx + r * Math.cos(angle),
-        y: cy + r * Math.sin(angle)
-      };
+    function getColumns(data) {
+      if (Array.isArray(data.headers) && data.headers.length > 0) {
+        return data.headers;
+      }
+      const firstTeam = data.teams?.[0];
+      if (firstTeam?.columns && typeof firstTeam.columns === "object") {
+        const keys = Object.keys(firstTeam.columns);
+        if (keys.length > 0) return keys;
+      }
+      return ["Pos", "Equipo", "Pts"];
     }
 
-    function buildRadarSvg(stats) {
-      const cx = 170;
-      const cy = 122;
-      const radius = 62;
-      const rings = [0.25, 0.5, 0.75, 1];
+    function getCellValue(team, col, idx) {
+      if (team.columns && Object.prototype.hasOwnProperty.call(team.columns, col)) {
+        return team.columns[col];
+      }
+      if (/^pos(ición)?$/i.test(col) || idx === 0) return team.pos ?? "";
+      if (/^(equipo|club)$/i.test(col) || idx === 1) return team.team ?? "";
+      if (/^(pts|ptos|puntos)$/i.test(col) || idx === 2) return team.points ?? "";
+      return "";
+    }
 
-      const ringPolygons = rings.map((ratio) => {
-        const pts = ATTRIBUTES.map((_, i) => {
-          const angle = -Math.PI / 2 + (i * 2 * Math.PI) / ATTRIBUTES.length;
-          const x = cx + radius * ratio * Math.cos(angle);
-          const y = cy + radius * ratio * Math.sin(angle);
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(" ");
-        return `<polygon points="${pts}" fill="none" stroke="#cbd5e1" stroke-width="1" />`;
-      }).join("");
+    function getCellClass(col, idx) {
+      if (/^pos(ición)?$/i.test(col) || idx === 0) return "pos-col";
+      if (/^(equipo|club)$/i.test(col) || idx === 1) return "";
+      return "num-col";
+    }
 
-      const axesAndLabels = ATTRIBUTES.map((attr, i) => {
-        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / ATTRIBUTES.length;
-        const endX = cx + radius * Math.cos(angle);
-        const endY = cy + radius * Math.sin(angle);
-        const labelR = radius + 24;
-        const lx = cx + labelR * Math.cos(angle);
-        const ly = cy + labelR * Math.sin(angle);
-        const val = clampStat(stats[attr]);
+    function renderFullRanking(data, containerEl) {
+      const cols = getColumns(data);
+      const teams = Array.isArray(data.teams) ? data.teams : [];
 
-        return `
-          <line x1="${cx}" y1="${cy}" x2="${endX.toFixed(1)}" y2="${endY.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />
-          <text x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#1e293b">${attr}</text>
-          <text x="${lx.toFixed(1)}" y="${(ly + 8).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="600" fill="#0f766e">${val}</text>
-        `;
-      }).join("");
+      if (teams.length === 0) {
+        containerEl.className = "status-msg";
+        containerEl.textContent = "No hay equipos disponibles en ranking.json.";
+        return;
+      }
 
-      const dataPoints = ATTRIBUTES.map((attr, i) => radarPoint(i, stats[attr], radius));
-      const polyPoints = dataPoints.map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
-      const dots = dataPoints.map((pt) =>
-        `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.5" fill="#5eead4" stroke="#0f766e" stroke-width="1.5" />`
-      ).join("");
-
-      return `
-        <svg viewBox="0 0 340 230" width="340" height="230" class="w-full max-w-[340px] h-auto block bg-[#ffffff] rounded-lg" role="img" aria-label="Gráfico de radar de atributos">
-          ${ringPolygons}
-          ${axesAndLabels}
-          <polygon points="${polyPoints}" fill="rgba(153, 246, 228, 0.55)" stroke="#2dd4bf" stroke-width="2" />
-          ${dots}
-        </svg>
+      const theadHtml = `
+        <thead>
+          <tr>
+            ${cols.map((col, idx) => `<th class="${getCellClass(col, idx)}">${col}</th>`).join("")}
+          </tr>
+        </thead>
       `;
-    }
 
-    function renderPlayers() {
-      const container = document.getElementById("players-container");
+      const tbodyHtml = `
+        <tbody>
+          ${teams
+            .map((team) => {
+              const isGodella = /godella/i.test(team.team || "");
+              const cellsHtml = cols
+                .map((col, idx) => {
+                  const val = getCellValue(team, col, idx);
+                  const cls = getCellClass(col, idx);
+                  return `<td class="${cls}">${val}</td>`;
+                })
+                .join("");
 
-      container.innerHTML = playersState.map((player, idx) => {
-        const cardTone = idx % 2 === 0 ? "bg-[#f0fdf4]" : "bg-[#f8fafc]";
+              return `<tr class="${isGodella ? "highlight-godella" : ""}">${cellsHtml}</tr>`;
+            })
+            .join("")}
+        </tbody>
+      `;
 
-        return `
-          <article class="${cardTone} rounded-xl border border-slate-200/90 px-4 py-3">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <!-- Nombre centrado arriba y posición/dorsal centrados debajo -->
-              <div class="flex-1 min-w-0 flex flex-col items-center justify-center text-center gap-1.5">
-                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-800">
-                  ${escapeHtml(formatTitleCaseName(player.name))}
-                </h3>
-                <span class="inline-block rounded-full bg-[#fef9c3] border border-amber-200 px-2.5 py-0.5 text-xs font-mono font-bold text-slate-800">
-                  #${String(player.dorsal).padStart(2, "0")} · ${escapeHtml(player.role)}
-                </span>
-              </div>
+      containerEl.className = "table-scroll";
+      containerEl.innerHTML = `<table>${theadHtml}${tbodyHtml}</table>`;
 
-              <!-- Radar SVG a la derecha en la misma fila -->
-              <div class="shrink-0 bg-[#ffffff] rounded-xl p-1.5 border border-slate-200/80">
-                ${buildRadarSvg(player.stats)}
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    async function syncSquadFromJson() {
-      const metaEl = document.getElementById("squad-meta");
-      try {
-        const response = await fetch("./squad.json", { cache: "no-store" });
-        if (!response.ok) return;
-        const data = await response.json();
-        if (!Array.isArray(data?.players) || data.players.length === 0) return;
-
-        const basePlayers = loadInitialPlayers();
-        playersState = data.players.map((remotePlayer, idx) => {
-          const fallback = basePlayers[idx] || basePlayers[basePlayers.length - 1];
-          const formattedName = formatTitleCaseName(remotePlayer?.name) || fallback.name;
-          const cleanDorsal = Number(remotePlayer?.dorsal) || (idx + 1);
-          const cleanRole = String(remotePlayer?.role || remotePlayer?.rawRole || fallback.role || "JUG").trim();
-
-          return {
-            id: `p${String(idx + 1).padStart(2, "0")}`,
-            dorsal: cleanDorsal,
-            name: formattedName,
-            role: cleanRole,
-            stats: { ...fallback.stats }
-          };
-        });
-
-        renderPlayers();
-
-        if (metaEl) {
-          const parsed = data.updatedAt ? new Date(data.updatedAt) : null;
-          const formatted = parsed && !Number.isNaN(parsed.getTime())
-            ? parsed.toLocaleString("es-ES")
-            : null;
-          metaEl.textContent = formatted
-            ? `squad.json (${playersState.length} jugadoras) · Actualizado: ${formatted}`
-            : `squad.json (${playersState.length} jugadoras)`;
-        }
-      } catch (err) {
-        console.warn("No se pudo cargar ./squad.json; se mantienen los datos locales.", err);
+      const godellaTeam = teams.find((t) => /godella/i.test(t.team || ""));
+      const summaryEl = document.getElementById("highlightSummary");
+      if (godellaTeam && summaryEl) {
+        summaryEl.textContent = `Fila ${godellaTeam.pos} destacada: ${godellaTeam.team}`;
       }
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    async function loadRanking() {
+      const containerEl = document.getElementById("rankingContainer");
+      const updatedEl = document.getElementById("updatedLabel");
+      const competitionEl = document.getElementById("competitionLabel");
+
+      try {
+        const res = await fetch(`./ranking.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const data = await res.json();
+
+        if (data.competition && data.season && competitionEl) {
+          competitionEl.textContent = `${data.competition} · TEMPORADA ${data.season}`.toUpperCase();
+        }
+
+        if (updatedEl) {
+          const formatted = formatUpdatedDate(data.updatedAt);
+          updatedEl.textContent = formatted
+            ? `ranking.json · Actualizado: ${formatted}`
+            : "ranking.json";
+        }
+
+        renderFullRanking(data, containerEl);
+      } catch (err) {
+        containerEl.className = "status-msg";
+        containerEl.textContent = `No se pudo cargar ranking.json (${err.message}).`;
+      }
     }
 
-    syncRankingFromJson();
-    renderPlayers();
-    syncSquadFromJson();
+    loadRanking();
   </script>
 </body>
 </html>
