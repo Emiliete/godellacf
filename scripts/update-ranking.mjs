@@ -21,16 +21,46 @@ if (!response.ok) {
 const html = await response.text();
 const $ = cheerio.load(html);
 
+const table = $("table").first();
+let pointsColIndex = -1;
+let posColIndex = 0;
+let teamColIndex = 1;
+
+table.find("thead tr th, tr th").each((idx, th) => {
+  const headerText = $(th).text().replace(/\s+/g, " ").trim().toLowerCase();
+  if (/^(pos|puesto|posición)$/.test(headerText)) {
+    posColIndex = idx;
+  } else if (/^(equipo|club)$/.test(headerText)) {
+    teamColIndex = idx;
+  } else if (/^(pts|ptos|puntos)$/.test(headerText)) {
+    pointsColIndex = idx;
+  }
+});
+
 const teams = [];
 
-// Ajusta los selectores de tabla/celdas al HTML real de la fuente
-$("table tbody tr").each((_, row) => {
+table.find("tbody tr").each((_, row) => {
   const cells = $(row).find("td");
   if (cells.length < 3) return;
 
-  const pos = Number.parseInt($(cells[0]).text().replace(/\D+/g, ""), 10);
-  const team = $(cells[1]).text().replace(/\s+/g, " ").trim();
-  const points = Number.parseInt($(cells[2]).text().replace(/[^\d-]/g, ""), 10);
+  const pos = Number.parseInt($(cells[posColIndex]).text().replace(/\D+/g, ""), 10);
+  const team = $(cells[teamColIndex]).text().replace(/\s+/g, " ").trim();
+
+  let rawPointsText = "";
+  if (pointsColIndex >= 0 && cells.length > pointsColIndex) {
+    rawPointsText = $(cells[pointsColIndex]).text();
+  } else {
+    // Respaldo: si no hay cabecera explícita, toma la última celda numérica
+    for (let i = cells.length - 1; i >= 2; i--) {
+      const candidate = $(cells[i]).text().trim();
+      if (/^-?\d+$/.test(candidate)) {
+        rawPointsText = candidate;
+        break;
+      }
+    }
+  }
+
+  const points = Number.parseInt(String(rawPointsText).replace(/[^\d-]/g, ""), 10);
 
   if (!Number.isNaN(pos) && team && !Number.isNaN(points)) {
     teams.push({ pos, team, points });
@@ -38,7 +68,7 @@ $("table tbody tr").each((_, row) => {
 });
 
 if (teams.length !== 15) {
-  throw new Error(`Se esperaban 15 equipos y se obtuvieron ${teams.length}`);
+  throw new Error(`Se esperaban 15 equipos y se obtuvieron ${teams.length} (columna Pts detectada: ${pointsColIndex})`);
 }
 
 teams.sort((a, b) => a.pos - b.pos);
@@ -51,4 +81,4 @@ const payload = {
 };
 
 await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
-console.log(`Actualizado ${OUTPUT_PATH} con ${teams.length} equipos.`);
+console.log(`Actualizado ${OUTPUT_PATH} con ${teams.length} equipos (índice Pts: ${pointsColIndex}).`);
