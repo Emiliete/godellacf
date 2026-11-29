@@ -3,103 +3,124 @@ import * as cheerio from "cheerio";
 
 const SOURCE_URL = process.env.RANKING_SOURCE_URL;
 const OUTPUT_PATH = "ranking.json";
+const MAX_ATTEMPTS = 3;
 
 if (!SOURCE_URL) {
   throw new Error("Falta la variable de entorno RANKING_SOURCE_URL");
 }
 
-const response = await fetch(SOURCE_URL, {
-  headers: {
-    "User-Agent": "Mozilla/5.0 (compatible; GodellaCF-RankingBot/1.0)"
-  }
-});
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-if (!response.ok) {
-  throw new Error(`Error al descargar la clasificación: HTTP ${response.status}`);
-}
-
-const html = await response.text();
-const $ = cheerio.load(html);
-
-const candidates = [];
-
-$("table").each((idx, tbl) => {
-  const $tbl = $(tbl);
-  const ths = $tbl
-    .find("th")
-    .map((_, el) => $(el).text().replace(/\s+/g, " ").trim())
-    .get();
-  const thsLower = ths.map((h) => h.toLowerCase());
-
-  // Descartar tablas de tarjetas / disciplina
-  const isCardsTable = thsLower.some((h) =>
-    /^(am\.?|doble|roja|por partido)$/.test(h)
-  );
-  if (isCardsTable) return;
-
-  let posCol = 0;
-  let teamCol = 1;
-  let ptsCol = -1;
-
-  $tbl.find("thead tr th, tr th, thead tr td").each((cIdx, cell) => {
-    const header = $(cell).text().replace(/\s+/g, " ").trim().toLowerCase();
-    if (/^(pos|posposición|puesto|#puesto|posición)$/.test(header)) posCol = cIdx;
-    if (/^(equipo|club)$/.test(header)) teamCol = cIdx;
-    if (/^(pts|ptos|puntos)$/.test(header)) ptsCol = cIdx;
-  });
-
-  if (ptsCol === -1) ptsCol = 2;
-
-  const rows = [];
-  $tbl.find("tr").each((_, tr) => {
-    const tds = $(tr).find("td");
-    if (tds.length <= Math.max(posCol, teamCol, ptsCol)) return;
-
-    const pos = Number.parseInt($(tds[posCol]).text().replace(/\D+/g, ""), 10);
-    const team = $(tds[teamCol]).text().replace(/\s+/g, " ").trim();
-    const rawPts = $(tds[ptsCol]).text().trim();
-    const match = rawPts.match(/-?\d+/g);
-    const points = match ? Number.parseInt(match[match.length - 1], 10) : NaN;
-
-    if (!Number.isNaN(pos) && pos >= 1 && pos <= 20 && team && !Number.isNaN(points)) {
-      rows.push({ pos, team, points });
+async function fetchHtmlOnce() {
+  const response = await fetch(SOURCE_URL, {
+    headers: {
+      "User-Agent": "Mozilla/5.0 (compatible; GodellaCF-RankingBot/1.0)"
     }
   });
 
-  if (rows.length === 0) return;
-
-  let score = rows.length;
-  if (idx === 0) score += 100;
-  if (thsLower.some((h) => /quedan|recorrido|máx\.?|max\.?/.test(h))) score += 200;
-  if (thsLower.some((h) => /^(pts|ptos|puntos)$/.test(h)) && !thsLower.includes("pj")) {
-    score += 500;
+  if (!response.ok) {
+    throw new Error(`Error al descargar la clasificación: HTTP ${response.status}`);
   }
 
-  candidates.push({
-    idx,
-    ths,
-    posCol,
-    teamCol,
-    ptsCol,
-    rows,
-    score
-  });
-});
+  return response.text();
+}
 
-candidates.sort((a, b) => b.score - a.score);
-const chosen = candidates[0] || null;
-const teams = chosen ? [...chosen.rows].sort((a, b) => a.pos - b.pos) : [];
+function extractTeamsFromHtml(html) {
+  const $ = cheerio.load(html);
+  const candidates = [];
+
+  $("table").each((idx, tbl) => {
+    const $tbl = $(tbl);
+    const ths = $tbl
+      .find("th")
+      .map((_, el) => $(el).text().replace(/\s+/g, " ").trim())
+      .get();
+    const thsLower = ths.map((h) => h.toLowerCase());
+
+    const isCardsTable = thsLower.some((h) =>
+      /^(am\.?|doble|roja|por partido)$/.test(h)
+    );
+    if (isCardsTable) return;
+
+    let posCol = 0;
+    let teamCol = 1;
+    let ptsCol = -1;
+
+    $tbl.find("thead tr th, tr th, thead tr td").each((cIdx, cell) => {
+      const header = $(cell).text().replace(/\s+/g, " ").trim().toLowerCase();
+      if (/^(pos|posposición|puesto|#puesto|posición)$/.test(header)) posCol = cIdx;
+      if (/^(equipo|club)$/.test(header)) teamCol = cIdx;
+      if (/^(pts|ptos|puntos)$/.test(header)) ptsCol = cIdx;
+    });
+
+    if (ptsCol === -1) ptsCol = 2;
+
+    const rows = [];
+    $tbl.find("tr").each((_, tr) => {
+      const tds = $(tr).find("td");
+      if (tds.length <= Math.max(posCol, teamCol, ptsCol)) return;
+
+      const pos = Number.parseInt($(tds[posCol]).text().replace(/\D+/g, ""), 10);
+      const team = $(tds[teamCol]).text().replace(/\s+/g, " ").trim();
+      const rawPts = $(tds[ptsCol]).text().trim();
+      const match = rawPts.match(/-?\d+/g);
+      const points = match ? Number.parseInt(match[match.length - 1], 10) : NaN;
+
+      if (!Number.isNaN(pos) && pos >= 1 && pos <= 20 && team && !Number.isNaN(points)) {
+        rows.push({ pos, team, points });
+      }
+    });
+
+    if (rows.length === 0) return;
+
+    let score = rows.length;
+    if (idx === 0) score += 100;
+    if (thsLower.some((h) => /quedan|recorrido|máx\.?|max\.?/.test(h))) score += 200;
+    if (thsLower.some((h) => /^(pts|ptos|puntos)$/.test(h)) && !thsLower.includes("pj")) {
+      score += 500;
+    }
+
+    candidates.push({
+      idx,
+      ths,
+      posCol,
+      teamCol,
+      ptsCol,
+      rows,
+      score
+    });
+  });
+
+  candidates.sort((a, b) => b.score - a.score);
+  const chosen = candidates[0] || null;
+  const teams = chosen ? [...chosen.rows].sort((a, b) => a.pos - b.pos) : [];
+
+  return { chosen, teams };
+}
+
+let chosen = null;
+let teams = [];
+
+for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+  const html = await fetchHtmlOnce();
+  const parsed = extractTeamsFromHtml(html);
+  chosen = parsed.chosen;
+  teams = parsed.teams;
+
+  if (teams.length > 0) {
+    console.log(`Datos obtenidos en el intento ${attempt}/${MAX_ATTEMPTS}.`);
+    break;
+  }
+
+  if (attempt < MAX_ATTEMPTS) {
+    console.warn(`Intento ${attempt}/${MAX_ATTEMPTS} sin filas válidas; reintentando...`);
+    await sleep(1500);
+  }
+}
 
 if (chosen) {
   console.log(
     `Tabla elegida: ${chosen.idx} (score=${chosen.score}) | cols(pos=${chosen.posCol}, team=${chosen.teamCol}, pts=${chosen.ptsCol}) | th=[${chosen.ths.join(", ")}]`
-  );
-  console.log(
-    "Primeras 3 filas:",
-    teams
-      .slice(0, 3)
-      .map((r) => `${r.pos}:${r.team}=${r.points}`)
-      .join(" ; ")
   );
 }
 
@@ -108,7 +129,7 @@ console.log("Resumen PTS:", teams.map((t) => `${t.pos}:${t.points}`).join(" | ")
 
 if (teams.length === 0) {
   console.warn(
-    "La página no devolvió filas válidas de clasificación en este fetch; se conserva ranking.json anterior sin fallar."
+    "No se obtuvieron filas válidas tras los reintentos; se conserva ranking.json anterior sin fallar."
   );
   process.exit(0);
 }
