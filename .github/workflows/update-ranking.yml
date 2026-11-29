@@ -40,3 +40,8 @@ jobs:
             git commit -m "chore: update Godella CF A group ranking"
             git push
           fi
+          
+      - name: Fetch and parse squad
+        env:
+          SQUAD_SOURCE_URL: ${{ secrets.SQUAD_SOURCE_URL }}
+        run: node scripts/update-squad.mjs

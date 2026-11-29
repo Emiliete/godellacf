@@ -46,15 +46,16 @@
     <footer class="flex items-center justify-between text-xs text-slate-500 pt-1 bg-white">
       <span>Fila 13 destacada: <strong>Godella C.F. 'A'</strong></span>
       <a href="#jugadoras" class="font-semibold text-emerald-700 hover:underline">
-        Ver 11 jugadoras y radares ↓
+        Ver jugadoras y radares ↓
       </a>
     </footer>
   </section>
 
-  <!-- SECCIÓN 11 JUGADORAS -->
+  <!-- SECCIÓN JUGADORAS -->
   <section id="jugadoras" class="bg-white px-4 py-8 max-w-6xl mx-auto space-y-5">
-    <div class="border-b border-slate-200 pb-3 bg-white">
-      <h2 class="text-xl font-extrabold text-slate-900">Jugadoras · Perfil Técnico y Radar SVG</h2>
+    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-3 bg-white">
+      <h2 class="text-xl font-extrabold text-slate-900">Jugadoras · Perfil y Radar SVG</h2>
+      <span id="squad-meta" class="text-xs text-slate-500">Fuente plantilla: Datos locales por defecto</span>
     </div>
 
     <div id="players-container" class="space-y-4 bg-white"></div>
@@ -127,7 +128,7 @@
     }
 
     // =========================================================================
-    // 2. 11 JUGADORAS · RADAR SVG (340x230, CENTRO 170,122, RADIO 62)
+    // 2. JUGADORAS · RADAR SVG (340x230, CENTRO 170,122, RADIO 62) + ./squad.json
     // =========================================================================
     const ATTRIBUTES = ["RIT", "TIR", "PAS", "REG", "DEF"];
     const STORAGE_KEY = "godella_valenta_radar_values_v1";
@@ -188,7 +189,7 @@
       });
     }
 
-    const playersState = loadInitialPlayers();
+    let playersState = loadInitialPlayers();
 
     function radarPoint(index, value, maxRadius = 62) {
       const cx = 170;
@@ -253,51 +254,76 @@
       const container = document.getElementById("players-container");
 
       container.innerHTML = playersState.map((player) => {
-        const attrSummaryHtml = ATTRIBUTES.map((attr) => {
-          const val = clampStat(player.stats[attr]);
-          return `
-            <div class="flex items-center justify-between rounded border border-slate-200 bg-white px-3 py-1.5 text-xs">
-              <span class="font-bold text-slate-800">${attr}</span>
-              <span class="font-mono font-semibold text-emerald-700 tabular-nums">${val}</span>
-            </div>
-          `;
-        }).join("");
-
         return `
           <article class="bg-white rounded-xl border border-slate-200 p-4">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-white">
-              <!-- Silueta + Nombre y Dorsal visibles permanentemente -->
-              <div class="lg:col-span-4 flex items-center gap-4 bg-white text-slate-900">
-                <div class="shrink-0 w-16 h-20 rounded-lg bg-white border border-slate-200 flex items-center justify-center">
-                  <svg viewBox="0 0 64 80" class="w-12 h-16 text-emerald-700" fill="currentColor" aria-hidden="true">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-white">
+              <!-- Foto / Silueta ampliada + Nombre y Dorsal visibles permanentemente -->
+              <div class="lg:col-span-7 flex items-center gap-5 bg-white text-slate-900">
+                <div class="shrink-0 w-28 h-36 sm:w-32 sm:h-40 rounded-xl bg-white border border-slate-200 flex items-center justify-center">
+                  <svg viewBox="0 0 64 80" class="w-20 h-28 sm:w-24 sm:h-32 text-emerald-700" fill="currentColor" aria-hidden="true">
                     <circle cx="32" cy="16" r="9" />
                     <path d="M16 34c0-6.5 7.2-11 16-11s16 4.5 16 11v12h-7v26h-8V52h-6v20h-8V46h-7V34z" />
                   </svg>
                 </div>
-                <div class="bg-white">
-                  <span class="inline-block rounded bg-white border border-emerald-600/40 px-2 py-0.5 text-xs font-mono font-bold text-emerald-700">
-                    #${String(player.dorsal).padStart(2, "0")} · ${player.role}
+                <div class="bg-white space-y-1.5">
+                  <span class="inline-block rounded bg-white border border-emerald-600/40 px-2.5 py-0.5 text-xs font-mono font-bold text-emerald-700">
+                    #${String(player.dorsal).padStart(2, "0")} · ${escapeHtml(player.role)}
                   </span>
-                  <h3 class="text-lg font-extrabold tracking-tight text-slate-900 mt-1">
+                  <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
                     ${escapeHtml(player.name)}
                   </h3>
-                  <p class="text-xs text-slate-500">Godella C.F. 'A'</p>
+                  <p class="text-xs sm:text-sm text-slate-500">Godella C.F. 'A' · Segona Regional Valenta</p>
                 </div>
               </div>
 
-              <!-- Radar SVG + Lectura de atributos -->
-              <div class="lg:col-span-8 bg-white rounded-xl p-3 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                <div class="md:col-span-7 bg-white">
-                  ${buildRadarSvg(player.stats)}
-                </div>
-                <div class="md:col-span-5 space-y-1.5 bg-white">
-                  ${attrSummaryHtml}
-                </div>
+              <!-- Radar SVG -->
+              <div class="lg:col-span-5 bg-white rounded-xl p-2 border border-slate-200 flex items-center justify-center">
+                ${buildRadarSvg(player.stats)}
               </div>
             </div>
           </article>
         `;
       }).join("");
+    }
+
+    async function syncSquadFromJson() {
+      const metaEl = document.getElementById("squad-meta");
+      try {
+        const response = await fetch("./squad.json", { cache: "no-store" });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (!Array.isArray(data?.players) || data.players.length === 0) return;
+
+        const basePlayers = loadInitialPlayers();
+        playersState = data.players.map((remotePlayer, idx) => {
+          const fallback = basePlayers[idx] || basePlayers[basePlayers.length - 1];
+          const cleanName = String(remotePlayer?.name || fallback.name).trim();
+          const cleanDorsal = Number(remotePlayer?.dorsal) || (idx + 1);
+          const cleanRole = String(remotePlayer?.role || remotePlayer?.rawRole || fallback.role || "JUG").trim();
+
+          return {
+            id: `p${String(idx + 1).padStart(2, "0")}`,
+            dorsal: cleanDorsal,
+            name: cleanName,
+            role: cleanRole,
+            stats: { ...fallback.stats }
+          };
+        });
+
+        renderPlayers();
+
+        if (metaEl) {
+          const parsed = data.updatedAt ? new Date(data.updatedAt) : null;
+          const formatted = parsed && !Number.isNaN(parsed.getTime())
+            ? parsed.toLocaleString("es-ES")
+            : null;
+          metaEl.textContent = formatted
+            ? `squad.json (${playersState.length} jugadoras) · Actualizado: ${formatted}`
+            : `squad.json (${playersState.length} jugadoras)`;
+        }
+      } catch (err) {
+        console.warn("No se pudo cargar ./squad.json; se mantienen los datos locales.", err);
+      }
     }
 
     function escapeHtml(str) {
@@ -311,6 +337,7 @@
 
     syncRankingFromJson();
     renderPlayers();
+    syncSquadFromJson();
   </script>
 </body>
 </html>
