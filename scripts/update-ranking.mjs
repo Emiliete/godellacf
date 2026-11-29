@@ -21,37 +21,32 @@ if (!response.ok) {
 const html = await response.text();
 const $ = cheerio.load(html);
 
-const table = $("table").first();
-let pointsColIndex = -1;
-let posColIndex = 0;
-let teamColIndex = 1;
+const table = $("table").filter((_, el) => $(el).find("tbody tr").length >= 10).first();
+const targetTable = table.length ? table : $("table").first();
 
-table.find("thead tr th, tr th, thead tr td").each((idx, cell) => {
-  const headerText = $(cell).text().replace(/\s+/g, " ").trim().toLowerCase();
-  if (/^(pos|puesto|posición)$/.test(headerText)) {
-    posColIndex = idx;
-  } else if (/^(equipo|club)$/.test(headerText)) {
-    teamColIndex = idx;
-  } else if (/^(pts|ptos|puntos)$/.test(headerText)) {
-    pointsColIndex = idx;
-  }
+let posCol = 0;
+let teamCol = 1;
+let ptsCol = -1;
+
+targetTable.find("thead tr th, tr th, thead tr td").each((idx, el) => {
+  const txt = $(el).text().replace(/\s+/g, " ").trim().toLowerCase();
+  if (/^(pos|puesto|posición)$/.test(txt)) posCol = idx;
+  if (/^(equipo|club)$/.test(txt)) teamCol = idx;
+  if (/^(pts|ptos|puntos)$/.test(txt)) ptsCol = idx;
 });
 
 const teams = [];
 
-table.find("tbody tr").each((_, row) => {
-  const cells = $(row).find("td");
-  if (cells.length < 3) return;
+targetTable.find("tbody tr").each((_, tr) => {
+  const tds = $(tr).find("td");
+  if (tds.length < 3) return;
 
-  const pos = Number.parseInt($(cells[posColIndex]).text().replace(/\D+/g, ""), 10);
-  const team = $(cells[teamColIndex]).text().replace(/\s+/g, " ").trim();
+  const pos = Number.parseInt($(tds[posCol]).text().replace(/\D+/g, ""), 10);
+  const team = $(tds[teamCol]).text().replace(/\s+/g, " ").trim();
 
-  const rawPointsText =
-    pointsColIndex >= 0 && cells.length > pointsColIndex
-      ? $(cells[pointsColIndex]).text()
-      : $(cells[cells.length - 1]).text();
-
-  const match = String(rawPointsText).trim().match(/-?\d+/g);
+  const ptsCell = ptsCol >= 0 && tds.length > ptsCol ? $(tds[ptsCol]) : $(tds).last();
+  const rawPts = ptsCell.text().trim();
+  const match = rawPts.match(/-?\d+/g);
   const points = match ? Number.parseInt(match[match.length - 1], 10) : NaN;
 
   if (!Number.isNaN(pos) && pos >= 1 && pos <= 15 && team && !Number.isNaN(points)) {
@@ -61,7 +56,8 @@ table.find("tbody tr").each((_, row) => {
 
 teams.sort((a, b) => a.pos - b.pos);
 
-console.log(`Equipos extraídos: ${teams.length} (índice Pts: ${pointsColIndex})`);
+console.log(`Equipos extraídos: ${teams.length} (índice Pts: ${ptsCol})`);
+console.log("Resumen PTS:", teams.map((t) => `${t.pos}:${t.points}`).join(" | "));
 
 if (teams.length > 0) {
   const payload = {
