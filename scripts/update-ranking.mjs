@@ -21,19 +21,27 @@ if (!response.ok) {
 const html = await response.text();
 const $ = cheerio.load(html);
 
-const table = $("table").first();
-const teams = [];
+let teams = [];
 
-table.find("tr").each((_, tr) => {
-  const tds = $(tr).find("td");
-  if (tds.length < 3) return;
+$("table").each((_, tbl) => {
+  if (teams.length >= 10) return;
 
-  const pos = Number.parseInt($(tds[0]).text().replace(/\D+/g, ""), 10);
-  const team = $(tds[1]).text().replace(/\s+/g, " ").trim();
-  const points = Number.parseInt($(tds[2]).text().replace(/[^\d-]/g, ""), 10);
+  const candidate = [];
+  $(tbl).find("tr").each((__, tr) => {
+    const tds = $(tr).find("td");
+    if (tds.length < 3) return;
 
-  if (!Number.isNaN(pos) && pos >= 1 && pos <= 15 && team && !Number.isNaN(points)) {
-    teams.push({ pos, team, points });
+    const pos = Number.parseInt($(tds[0]).text().replace(/\D+/g, ""), 10);
+    const team = $(tds[1]).text().replace(/\s+/g, " ").trim();
+    const points = Number.parseInt($(tds[2]).text().replace(/[^\d-]/g, ""), 10);
+
+    if (!Number.isNaN(pos) && pos >= 1 && pos <= 20 && team && !Number.isNaN(points)) {
+      candidate.push({ pos, team, points });
+    }
+  });
+
+  if (candidate.length > teams.length) {
+    teams = candidate;
   }
 });
 
@@ -43,7 +51,8 @@ console.log(`Equipos extraídos: ${teams.length}`);
 console.log("Resumen PTS:", teams.map((t) => `${t.pos}:${t.points}`).join(" | "));
 
 if (teams.length === 0) {
-  throw new Error("No se pudieron extraer equipos de la Tabla 0.");
+  console.warn("La página no devolvió filas en este fetch; se conserva ranking.json anterior sin fallar.");
+  process.exit(0);
 }
 
 const payload = {
