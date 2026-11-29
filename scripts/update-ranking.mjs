@@ -25,7 +25,17 @@ const candidates = [];
 
 $("table").each((idx, tbl) => {
   const $tbl = $(tbl);
-  const ths = $tbl.find("th").map((_, el) => $(el).text().replace(/\s+/g, " ").trim()).get();
+  const ths = $tbl
+    .find("th")
+    .map((_, el) => $(el).text().replace(/\s+/g, " ").trim())
+    .get();
+  const thsLower = ths.map((h) => h.toLowerCase());
+
+  // Descartar tablas de tarjetas / disciplina
+  const isCardsTable = thsLower.some((h) =>
+    /^(am\.?|doble|roja|por partido)$/.test(h)
+  );
+  if (isCardsTable) return;
 
   let posCol = 0;
   let teamCol = 1;
@@ -56,37 +66,50 @@ $("table").each((idx, tbl) => {
     }
   });
 
-  if (rows.length > 0) {
-    candidates.push({
-      idx,
-      ths,
-      posCol,
-      teamCol,
-      ptsCol,
-      rows
-    });
+  if (rows.length === 0) return;
+
+  let score = rows.length;
+  if (idx === 0) score += 100;
+  if (thsLower.some((h) => /quedan|recorrido|máx\.?|max\.?/.test(h))) score += 200;
+  if (thsLower.some((h) => /^(pts|ptos|puntos)$/.test(h)) && !thsLower.includes("pj")) {
+    score += 500;
   }
+
+  candidates.push({
+    idx,
+    ths,
+    posCol,
+    teamCol,
+    ptsCol,
+    rows,
+    score
+  });
 });
 
-// Preferimos la tabla que tenga "quedan" o "recorrido" (la de clasificación/proyección de puntos)
-// o, en su defecto, la primera tabla con filas.
-const chosen =
-  candidates.find((c) => c.ths.some((h) => /quedan|recorrido/i.test(h))) ||
-  candidates[0] ||
-  null;
-
+candidates.sort((a, b) => b.score - a.score);
+const chosen = candidates[0] || null;
 const teams = chosen ? [...chosen.rows].sort((a, b) => a.pos - b.pos) : [];
 
 if (chosen) {
-  console.log(`Tabla elegida: ${chosen.idx} | cols(pos=${chosen.posCol}, team=${chosen.teamCol}, pts=${chosen.ptsCol}) | th=[${chosen.ths.join(", ")}]`);
-  console.log("Primeras 3 filas:", teams.slice(0, 3).map((r) => `${r.pos}:${r.team}=${r.points}`).join(" ; "));
+  console.log(
+    `Tabla elegida: ${chosen.idx} (score=${chosen.score}) | cols(pos=${chosen.posCol}, team=${chosen.teamCol}, pts=${chosen.ptsCol}) | th=[${chosen.ths.join(", ")}]`
+  );
+  console.log(
+    "Primeras 3 filas:",
+    teams
+      .slice(0, 3)
+      .map((r) => `${r.pos}:${r.team}=${r.points}`)
+      .join(" ; ")
+  );
 }
 
 console.log(`Equipos extraídos: ${teams.length}`);
 console.log("Resumen PTS:", teams.map((t) => `${t.pos}:${t.points}`).join(" | "));
 
 if (teams.length === 0) {
-  console.warn("La página no devolvió filas en este fetch; se conserva ranking.json anterior sin fallar.");
+  console.warn(
+    "La página no devolvió filas válidas de clasificación en este fetch; se conserva ranking.json anterior sin fallar."
+  );
   process.exit(0);
 }
 
