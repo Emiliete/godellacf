@@ -6,36 +6,17 @@
   <title>Godella C.F. 'A' · Segona Regional Valenta (G1)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --grass-img: url("./lush-green-grass-texture-close-up.jpg");
-    }
-
     html, body {
       background-color: #ffffff;
       color: #0f172a;
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    .player-grass-card {
-      position: relative;
-      background-color: #06100a;
-      background-image:
-        linear-gradient(110deg, rgba(6, 16, 10, 0.84) 0%, rgba(6, 16, 10, 0.72) 50%, rgba(6, 16, 10, 0.84) 100%),
-        var(--grass-img);
-      background-size: cover, cover;
-      background-position: center, center;
-    }
-
-    .radar-panel {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(6px);
     }
   </style>
 </head>
 <body class="bg-white text-slate-900 antialiased">
   <!-- PRIMERA PANTALLA: CLASIFICACIÓN 15 EQUIPOS -->
   <section class="min-h-screen flex flex-col justify-between bg-white px-4 py-4 max-w-6xl mx-auto">
-    <header class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-2">
+    <header class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-2 bg-white">
       <div>
         <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">
           Segona Regional Valenta · Grupo 1 (FFCV) · Temporada 2026/2027
@@ -49,20 +30,20 @@
       </div>
     </header>
 
-    <div class="my-2 overflow-x-auto rounded-lg border border-slate-200 shadow-sm">
-      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+    <div class="my-2 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white">
         <thead>
-          <tr class="bg-slate-900 text-white">
-            <th class="py-1.5 px-3 w-14 text-center">Pos</th>
-            <th class="py-1.5 px-3">Equipo</th>
-            <th class="py-1.5 px-3 w-20 text-right">Pts</th>
+          <tr class="bg-white text-slate-900 border-b border-slate-300">
+            <th class="py-1.5 px-3 w-14 text-center font-bold">Pos</th>
+            <th class="py-1.5 px-3 font-bold">Equipo</th>
+            <th class="py-1.5 px-3 w-20 text-right font-bold">Pts</th>
           </tr>
         </thead>
-        <tbody id="ranking-tbody" class="divide-y divide-slate-200"></tbody>
+        <tbody id="ranking-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
       </table>
     </div>
 
-    <footer class="flex items-center justify-between text-xs text-slate-500 pt-1">
+    <footer class="flex items-center justify-between text-xs text-slate-500 pt-1 bg-white">
       <span>Fila 13 destacada: <strong>Godella C.F. 'A'</strong></span>
       <a href="#jugadoras" class="font-semibold text-emerald-700 hover:underline">
         Ver 11 jugadoras y radares ↓
@@ -72,14 +53,11 @@
 
   <!-- SECCIÓN 11 JUGADORAS -->
   <section id="jugadoras" class="bg-white px-4 py-8 max-w-6xl mx-auto space-y-5">
-    <div class="border-b border-slate-200 pb-3">
+    <div class="border-b border-slate-200 pb-3 bg-white">
       <h2 class="text-xl font-extrabold text-slate-900">Jugadoras · Perfil Técnico y Radar SVG</h2>
-      <p class="text-xs sm:text-sm text-slate-600 mt-1">
-        Cada atributo admite un único ajuste (<code class="font-mono">-</code> o <code class="font-mono">+</code>) por cada carga de página.
-      </p>
     </div>
 
-    <div id="players-container" class="space-y-4"></div>
+    <div id="players-container" class="space-y-4 bg-white"></div>
   </section>
 
   <script>
@@ -113,8 +91,8 @@
         const posNum = Number(row.pos) || (idx + 1);
         const isGodella = posNum === 13 || /godella/i.test(String(row.team || ""));
         const rowClass = isGodella
-          ? "bg-emerald-100 font-extrabold text-emerald-950 ring-1 ring-inset ring-emerald-400"
-          : (idx % 2 === 0 ? "bg-white text-slate-800" : "bg-slate-50 text-slate-800");
+          ? "bg-white font-extrabold text-emerald-700 ring-1 ring-inset ring-emerald-500"
+          : "bg-white text-slate-800";
 
         return `
           <tr class="${rowClass}">
@@ -154,7 +132,6 @@
     const ATTRIBUTES = ["RIT", "TIR", "PAS", "REG", "DEF"];
     const STORAGE_KEY = "godella_valenta_radar_values_v1";
 
-    // Configuración externa opcional inyectable antes de cargar el script
     const EXTERNAL_RADAR_CONFIG = (() => {
       if (typeof window.RADAR_CONFIG_JSON === "string") {
         try { return JSON.parse(window.RADAR_CONFIG_JSON); } catch (_) { return null; }
@@ -211,28 +188,7 @@
       });
     }
 
-    function savePlayersToStorage(players) {
-      const map = {};
-      for (const p of players) {
-        map[p.id] = { ...p.stats };
-      }
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
-      } catch (_) {}
-
-      // Hook opcional para sincronizar con Firestore si el usuario lo expone en window
-      if (typeof window.syncRadarToFirestore === "function") {
-        try {
-          window.syncRadarToFirestore(map);
-        } catch (err) {
-          console.warn("Error al sincronizar con Firestore:", err);
-        }
-      }
-    }
-
     const playersState = loadInitialPlayers();
-    // Registra un solo ajuste (- o +) por atributo y jugadora en cada carga de página
-    const adjustedThisLoad = new Set();
 
     function radarPoint(index, value, maxRadius = 62) {
       const cx = 170;
@@ -284,10 +240,10 @@
       ).join("");
 
       return `
-        <svg viewBox="0 0 340 230" width="340" height="230" class="w-full max-w-[340px] h-auto block mx-auto" role="img" aria-label="Gráfico de radar de atributos">
+        <svg viewBox="0 0 340 230" width="340" height="230" class="w-full max-w-[340px] h-auto block mx-auto bg-white" role="img" aria-label="Gráfico de radar de atributos">
           ${ringPolygons}
           ${axesAndLabels}
-          <polygon points="${polyPoints}" fill="rgba(16, 185, 129, 0.28)" stroke="#059669" stroke-width="2" />
+          <polygon points="${polyPoints}" fill="rgba(16, 185, 129, 0.25)" stroke="#059669" stroke-width="2" />
           ${dots}
         </svg>
       `;
@@ -297,95 +253,51 @@
       const container = document.getElementById("players-container");
 
       container.innerHTML = playersState.map((player) => {
-        const controlsHtml = ATTRIBUTES.map((attr) => {
-          const key = `${player.id}:${attr}`;
-          const locked = adjustedThisLoad.has(key);
+        const attrSummaryHtml = ATTRIBUTES.map((attr) => {
           const val = clampStat(player.stats[attr]);
-
           return `
-            <div class="flex items-center justify-between gap-2 rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
-              <div class="flex items-center gap-1.5">
-                <span class="font-bold text-slate-800 w-8">${attr}</span>
-                <span class="font-mono font-semibold text-emerald-700 tabular-nums">${val}</span>
-              </div>
-              <div class="flex items-center gap-1">
-                <button
-                  type="button"
-                  data-player-id="${player.id}"
-                  data-attr="${attr}"
-                  data-delta="-1"
-                  ${locked ? "disabled" : ""}
-                  class="stat-btn w-6 h-6 rounded border border-slate-300 font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed"
-                  aria-label="Restar 1 a ${attr} de ${player.name}"
-                >-</button>
-                <button
-                  type="button"
-                  data-player-id="${player.id}"
-                  data-attr="${attr}"
-                  data-delta="1"
-                  ${locked ? "disabled" : ""}
-                  class="stat-btn w-6 h-6 rounded border border-slate-300 font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed"
-                  aria-label="Sumar 1 a ${attr} de ${player.name}"
-                >+</button>
-              </div>
+            <div class="flex items-center justify-between rounded border border-slate-200 bg-white px-3 py-1.5 text-xs">
+              <span class="font-bold text-slate-800">${attr}</span>
+              <span class="font-mono font-semibold text-emerald-700 tabular-nums">${val}</span>
             </div>
           `;
         }).join("");
 
         return `
-          <article class="player-grass-card rounded-xl border border-emerald-900/40 p-4 shadow-md">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <article class="bg-white rounded-xl border border-slate-200 p-4">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-white">
               <!-- Silueta + Nombre y Dorsal visibles permanentemente -->
-              <div class="lg:col-span-4 flex items-center gap-4 text-white">
-                <div class="shrink-0 w-16 h-20 rounded-lg bg-emerald-950/80 border border-emerald-400/30 flex items-center justify-center">
-                  <svg viewBox="0 0 64 80" class="w-12 h-16 text-emerald-300" fill="currentColor" aria-hidden="true">
+              <div class="lg:col-span-4 flex items-center gap-4 bg-white text-slate-900">
+                <div class="shrink-0 w-16 h-20 rounded-lg bg-white border border-slate-200 flex items-center justify-center">
+                  <svg viewBox="0 0 64 80" class="w-12 h-16 text-emerald-700" fill="currentColor" aria-hidden="true">
                     <circle cx="32" cy="16" r="9" />
                     <path d="M16 34c0-6.5 7.2-11 16-11s16 4.5 16 11v12h-7v26h-8V52h-6v20h-8V46h-7V34z" />
                   </svg>
                 </div>
-                <div>
-                  <span class="inline-block rounded bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-xs font-mono font-bold text-emerald-200">
+                <div class="bg-white">
+                  <span class="inline-block rounded bg-white border border-emerald-600/40 px-2 py-0.5 text-xs font-mono font-bold text-emerald-700">
                     #${String(player.dorsal).padStart(2, "0")} · ${player.role}
                   </span>
-                  <h3 class="text-lg font-extrabold tracking-tight text-white mt-1">
+                  <h3 class="text-lg font-extrabold tracking-tight text-slate-900 mt-1">
                     ${escapeHtml(player.name)}
                   </h3>
-                  <p class="text-xs text-emerald-100/80">Godella C.F. 'A'</p>
+                  <p class="text-xs text-slate-500">Godella C.F. 'A'</p>
                 </div>
               </div>
 
-              <!-- Radar SVG + Controles -/+ -->
-              <div class="lg:col-span-8 radar-panel rounded-xl p-3 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                <div class="md:col-span-7">
+              <!-- Radar SVG + Lectura de atributos -->
+              <div class="lg:col-span-8 bg-white rounded-xl p-3 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <div class="md:col-span-7 bg-white">
                   ${buildRadarSvg(player.stats)}
                 </div>
-                <div class="md:col-span-5 space-y-1.5">
-                  ${controlsHtml}
+                <div class="md:col-span-5 space-y-1.5 bg-white">
+                  ${attrSummaryHtml}
                 </div>
               </div>
             </div>
           </article>
         `;
       }).join("");
-
-      container.querySelectorAll(".stat-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const playerId = btn.getAttribute("data-player-id");
-          const attr = btn.getAttribute("data-attr");
-          const delta = Number(btn.getAttribute("data-delta"));
-          const lockKey = `${playerId}:${attr}`;
-
-          if (adjustedThisLoad.has(lockKey)) return;
-
-          const target = playersState.find((p) => p.id === playerId);
-          if (!target || !ATTRIBUTES.includes(attr)) return;
-
-          target.stats[attr] = clampStat(target.stats[attr] + delta);
-          adjustedThisLoad.add(lockKey);
-          savePlayersToStorage(playersState);
-          renderPlayers();
-        });
-      });
     }
 
     function escapeHtml(str) {
