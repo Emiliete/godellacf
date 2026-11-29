@@ -1,82 +1,226 @@
 {
   "competition": "Segona Regional Valenta · Grupo 1 (FFCV)",
   "season": "2026/2027",
-  "updatedAt": "2026-11-29T02:27:34.682Z",
+  "updatedAt": "2026-11-29T02:51:47.572Z",
+  "headers": [
+    "#",
+    "Equipo",
+    "PJ",
+    "Am.",
+    "Doble",
+    "Roja",
+    "Por partido"
+  ],
   "teams": [
     {
       "pos": 1,
       "team": "Museros C.F. 'A'",
-      "points": 1
+      "points": 1,
+      "columns": {
+        "#": "1",
+        "Equipo": "Museros C.F. 'A'",
+        "PJ": "1",
+        "Am.": "1",
+        "Doble": "0",
+        "Roja": "0",
+        "Por partido": "1"
+      }
     },
     {
       "pos": 2,
       "team": "C.F. At. Gilet 'A'",
-      "points": 1
+      "points": 1,
+      "columns": {
+        "#": "2",
+        "Equipo": "C.F. At. Gilet 'A'",
+        "PJ": "1",
+        "Am.": "1",
+        "Doble": "0",
+        "Roja": "0",
+        "Por partido": "1"
+      }
     },
     {
       "pos": 3,
       "team": "Moncofa F.C.",
-      "points": 4
+      "points": 4,
+      "columns": {
+        "#": "3",
+        "Equipo": "Moncofa F.C.",
+        "PJ": "4",
+        "Am.": "5",
+        "Doble": "0",
+        "Roja": "0",
+        "Por partido": "1,25"
+      }
     },
     {
       "pos": 4,
       "team": "C.F. Femení Cabanyal",
-      "points": 2
+      "points": 2,
+      "columns": {
+        "#": "4",
+        "Equipo": "C.F. Femení Cabanyal",
+        "PJ": "2",
+        "Am.": "3",
+        "Doble": "0",
+        "Roja": "0",
+        "Por partido": "1,5"
+      }
     },
     {
       "pos": 5,
       "team": "C.D. Serranos Valencia",
-      "points": 3
+      "points": 3,
+      "columns": {
+        "#": "5",
+        "Equipo": "C.D. Serranos Valencia",
+        "PJ": "3",
+        "Am.": "5",
+        "Doble": "0",
+        "Roja": "0",
+        "Por partido": "1,67"
+      }
     },
     {
       "pos": 6,
       "team": "C.E. Vila D'Onda",
-      "points": 5
+      "points": 5,
+      "columns": {
+        "#": "6",
+        "Equipo": "C.E. Vila D'Onda",
+        "PJ": "5",
+        "Am.": "6",
+        "Doble": "0",
+        "Roja": "1",
+        "Por partido": "1,8"
+      }
     },
     {
       "pos": 7,
       "team": "Torrefiel Ath. C.E. 'A'",
-      "points": 3
+      "points": 3,
+      "columns": {
+        "#": "7",
+        "Equipo": "Torrefiel Ath. C.E. 'A'",
+        "PJ": "3",
+        "Am.": "4",
+        "Doble": "1",
+        "Roja": "0",
+        "Por partido": "2"
+      }
     },
     {
       "pos": 8,
       "team": "Tavernes Blanques C.F. 'C'",
-      "points": 5
+      "points": 5,
+      "columns": {
+        "#": "8",
+        "Equipo": "Tavernes Blanques C.F. 'C'",
+        "PJ": "5",
+        "Am.": "7",
+        "Doble": "0",
+        "Roja": "1",
+        "Por partido": "2"
+      }
     },
     {
       "pos": 9,
       "team": "Sporttime Femení Vila-real C.F.",
-      "points": 5
+      "points": 5,
+      "columns": {
+        "#": "9",
+        "Equipo": "Sporttime Femení Vila-real C.F.",
+        "PJ": "5",
+        "Am.": "10",
+        "Doble": "0",
+        "Roja": "0",
+        "Por partido": "2"
+      }
     },
     {
       "pos": 10,
       "team": "Estivella C.F.",
-      "points": 3
+      "points": 3,
+      "columns": {
+        "#": "10",
+        "Equipo": "Estivella C.F.",
+        "PJ": "3",
+        "Am.": "4",
+        "Doble": "0",
+        "Roja": "1",
+        "Por partido": "2,33"
+      }
     },
     {
       "pos": 11,
       "team": "Sp. Benimaclet C.F. 'A'",
-      "points": 2
+      "points": 2,
+      "columns": {
+        "#": "11",
+        "Equipo": "Sp. Benimaclet C.F. 'A'",
+        "PJ": "2",
+        "Am.": "2",
+        "Doble": "0",
+        "Roja": "1",
+        "Por partido": "2,5"
+      }
     },
     {
       "pos": 12,
       "team": "Vinaròs C.F",
-      "points": 3
+      "points": 3,
+      "columns": {
+        "#": "12",
+        "Equipo": "Vinaròs C.F",
+        "PJ": "3",
+        "Am.": "4",
+        "Doble": "1",
+        "Roja": "1",
+        "Por partido": "3"
+      }
     },
     {
       "pos": 13,
       "team": "Godella C.F. 'A'",
-      "points": 3
+      "points": 3,
+      "columns": {
+        "#": "13",
+        "Equipo": "Godella C.F. 'A'",
+        "PJ": "3",
+        "Am.": "3",
+        "Doble": "0",
+        "Roja": "2",
+        "Por partido": "3"
+      }
     },
     {
       "pos": 14,
       "team": "Biensa C.F. 'A'",
-      "points": 6
+      "points": 6,
+      "columns": {
+        "#": "14",
+        "Equipo": "Biensa C.F. 'A'",
+        "PJ": "6",
+        "Am.": "15",
+        "Doble": "1",
+        "Roja": "1",
+        "Por partido": "3,33"
+      }
     },
     {
       "pos": 15,
       "team": "C.D. Amazonas Cóndor 'A'",
-      "points": 5
+      "points": 5,
+      "columns": {
+        "#": "15",
+        "Equipo": "C.D. Amazonas Cóndor 'A'",
+        "PJ": "5",
+        "Am.": "10",
+        "Doble": "1",
+        "Roja": "2",
+        "Por partido": "3,6"
+      }
     }
   ]
 }
