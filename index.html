@@ -3,794 +3,402 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Segona Regional Valenta · Grupo 1 · Godella C.F. 'A'</title>
-  <!-- Tailwind CSS via CDN -->
+  <title>Godella C.F. 'A' · Segona Regional Valenta (G1)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Tipografía Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    :root {
+      --grass-img: url("./lush-green-grass-texture-close-up.jpg");
+    }
+
+    html, body {
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .player-grass-card {
+      position: relative;
+      background-color: #06100a;
+      background-image:
+        linear-gradient(110deg, rgba(6, 16, 10, 0.84) 0%, rgba(6, 16, 10, 0.72) 50%, rgba(6, 16, 10, 0.84) 100%),
+        var(--grass-img);
+      background-size: cover, cover;
+      background-position: center, center;
+    }
+
+    .radar-panel {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(6px);
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased">
-  <!-- Sección 1: Clasificación oficial a ancho completo en la primera pantalla (15 equipos · Temporada 2026/2027) -->
-  <section aria-label="Clasificación Segona Regional Valenta Grupo 1" class="min-h-screen w-full flex flex-col px-3 py-3 sm:px-6 sm:py-4">
-    <div class="w-full max-w-none flex-1 flex flex-col bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
-      <div class="overflow-x-auto flex-1 flex flex-col">
-        <table class="min-w-full flex-1 h-full divide-y divide-slate-200 text-xs sm:text-sm md:text-base">
-          <thead class="bg-slate-900 text-slate-100 text-[11px] sm:text-xs md:text-sm uppercase tracking-wider">
-            <tr>
-              <th scope="col" class="py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold w-28 sm:w-36 whitespace-nowrap">Posición</th>
-              <th scope="col" class="py-3 px-4 sm:px-6 text-left font-semibold whitespace-nowrap">Equipo</th>
-              <th scope="col" class="py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-semibold w-28 sm:w-36 whitespace-nowrap">Puntos</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100">
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">1</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">C.D. Amazonas Cóndor 'A'</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">16</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">2</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">Vinaròs C.F</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">15</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">3</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">Moncofa F.C.</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">15</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">4</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">Tavernes Blanques C.F. 'C'</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">13</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">5</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">Museros C.F. 'A'</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">12</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">6</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">Sp. Benimaclet C.F. 'A'</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">9</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">7</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">C.F. At. Gilet 'A'</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">9</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">8</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">C.F. Femení Cabanyal</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">8</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">9</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">C.E. Vila D'Onda</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">8</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">10</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">Sporttime Femení Vila-real C.F.</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">7</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">11</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">C.D. Serranos Valencia</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">5</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">12</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">Torrefiel Ath. C.E. 'A'</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">4</td>
-            </tr>
-            <!-- Fila 13 destacada: Godella C.F. 'A' -->
-            <tr class="bg-indigo-50/90 border-l-4 border-l-indigo-600 hover:bg-indigo-100/75 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-3.5 pr-3 sm:pl-5 sm:pr-4 text-center font-bold text-indigo-700 whitespace-nowrap">13</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-bold text-indigo-950 whitespace-nowrap">Godella C.F. 'A'</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-extrabold text-indigo-700 whitespace-nowrap">0</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">14</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">Estivella C.F.</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">0</td>
-            </tr>
-            <tr class="hover:bg-slate-50/90 transition-colors">
-              <td class="py-2.5 sm:py-3 pl-4 pr-3 sm:pl-6 sm:pr-4 text-center font-semibold text-slate-500 whitespace-nowrap">15</td>
-              <td class="py-2.5 sm:py-3 px-4 sm:px-6 font-medium text-slate-900 whitespace-nowrap">Biensa C.F. 'A'</td>
-              <td class="py-2.5 sm:py-3 pl-3 pr-4 sm:pl-4 sm:pr-6 text-center font-bold text-slate-900 whitespace-nowrap">0</td>
-            </tr>
-          </tbody>
-        </table>
+<body class="bg-white text-slate-900 antialiased">
+  <!-- PRIMERA PANTALLA: CLASIFICACIÓN 15 EQUIPOS -->
+  <section class="min-h-screen flex flex-col justify-between bg-white px-4 py-4 max-w-6xl mx-auto">
+    <header class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-2">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+          Segona Regional Valenta · Grupo 1 (FFCV) · Temporada 2026/2027
+        </p>
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+          Godella C.F. 'A' — Clasificación y Plantilla
+        </h1>
       </div>
+      <div id="ranking-meta" class="text-xs text-slate-500">
+        Fuente: Clasificación local por defecto
+      </div>
+    </header>
+
+    <div class="my-2 overflow-x-auto rounded-lg border border-slate-200 shadow-sm">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-slate-900 text-white">
+            <th class="py-1.5 px-3 w-14 text-center">Pos</th>
+            <th class="py-1.5 px-3">Equipo</th>
+            <th class="py-1.5 px-3 w-20 text-right">Pts</th>
+          </tr>
+        </thead>
+        <tbody id="ranking-tbody" class="divide-y divide-slate-200"></tbody>
+      </table>
     </div>
+
+    <footer class="flex items-center justify-between text-xs text-slate-500 pt-1">
+      <span>Fila 13 destacada: <strong>Godella C.F. 'A'</strong></span>
+      <a href="#jugadoras" class="font-semibold text-emerald-700 hover:underline">
+        Ver 11 jugadoras y radares ↓
+      </a>
+    </footer>
   </section>
 
-  <!-- Sección 2: 11 filas horizontales a ancho completo de las jugadoras del Godella C.F. 'A' -->
-  <section aria-label="Jugadoras Godella C.F. 'A'" class="w-full px-3 sm:px-6 pb-8">
-    <div id="players-grid" class="w-full flex flex-col gap-3 sm:gap-4">
-      <!-- Jugadora 01 -->
-      <article data-player-id="01" class="group w-full flex flex-col lg:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
-        <!-- Fila horizontal conjunta: foto de perfil y radar chart lado a lado -->
-        <div class="w-full lg:w-auto flex flex-row items-stretch gap-3 sm:gap-4 shrink-0">
-          <!-- Izquierda: Contenedor de foto con silueta SVG y nombre/dorsal siempre visibles -->
-          <div class="relative w-36 sm:w-48 lg:w-52 min-h-40 sm:min-h-44 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0">
-            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-indigo-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-            </svg>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/45 to-transparent flex items-end justify-between p-2.5 sm:p-3">
-              <span class="text-xs sm:text-sm font-semibold text-white tracking-tight">Jugadora 01</span>
-              <span class="rounded-md bg-white/90 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-indigo-800">#01</span>
-            </div>
-          </div>
-          <!-- Centro: Radar chart SVG equilibrado con margen exterior para etiquetas (escala 0 a 10) -->
-          <div class="flex-1 min-w-0 min-h-44 sm:min-h-48 lg:min-h-52 flex items-center justify-center px-1">
-            <svg class="radar-chart w-full h-full min-w-[220px] sm:min-w-[260px] lg:min-w-[285px] max-w-none max-h-52" viewBox="0 0 340 230" role="img" aria-label="Radar de atributos de Jugadora 01"></svg>
-          </div>
-        </div>
-        <!-- Derecha: Controles (- / +) de los 5 atributos con valor X/10 -->
-        <div class="attr-controls w-full lg:flex-1 lg:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 01"></div>
-      </article>
-
-      <!-- Jugadora 02 -->
-      <article data-player-id="02" class="group w-full flex flex-col lg:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
-        <div class="w-full lg:w-auto flex flex-row items-stretch gap-3 sm:gap-4 shrink-0">
-          <div class="relative w-36 sm:w-48 lg:w-52 min-h-40 sm:min-h-44 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0">
-            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-indigo-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-            </svg>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/45 to-transparent flex items-end justify-between p-2.5 sm:p-3">
-              <span class="text-xs sm:text-sm font-semibold text-white tracking-tight">Jugadora 02</span>
-              <span class="rounded-md bg-white/90 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-indigo-800">#02</span>
-            </div>
-          </div>
-          <div class="flex-1 min-w-0 min-h-44 sm:min-h-48 lg:min-h-52 flex items-center justify-center px-1">
-            <svg class="radar-chart w-full h-full min-w-[220px] sm:min-w-[260px] lg:min-w-[285px] max-w-none max-h-52" viewBox="0 0 340 230" role="img" aria-label="Radar de atributos de Jugadora 02"></svg>
-          </div>
-        </div>
-        <div class="attr-controls w-full lg:flex-1 lg:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 02"></div>
-      </article>
-
-      <!-- Jugadora 03 -->
-      <article data-player-id="03" class="group w-full flex flex-col lg:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
-        <div class="w-full lg:w-auto flex flex-row items-stretch gap-3 sm:gap-4 shrink-0">
-          <div class="relative w-36 sm:w-48 lg:w-52 min-h-40 sm:min-h-44 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0">
-            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-indigo-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-            </svg>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/45 to-transparent flex items-end justify-between p-2.5 sm:p-3">
-              <span class="text-xs sm:text-sm font-semibold text-white tracking-tight">Jugadora 03</span>
-              <span class="rounded-md bg-white/90 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-indigo-800">#03</span>
-            </div>
-          </div>
-          <div class="flex-1 min-w-0 min-h-44 sm:min-h-48 lg:min-h-52 flex items-center justify-center px-1">
-            <svg class="radar-chart w-full h-full min-w-[220px] sm:min-w-[260px] lg:min-w-[285px] max-w-none max-h-52" viewBox="0 0 340 230" role="img" aria-label="Radar de atributos de Jugadora 03"></svg>
-          </div>
-        </div>
-        <div class="attr-controls w-full lg:flex-1 lg:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 03"></div>
-      </article>
-
-      <!-- Jugadora 04 -->
-      <article data-player-id="04" class="group w-full flex flex-col lg:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
-        <div class="w-full lg:w-auto flex flex-row items-stretch gap-3 sm:gap-4 shrink-0">
-          <div class="relative w-36 sm:w-48 lg:w-52 min-h-40 sm:min-h-44 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0">
-            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-indigo-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-            </svg>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/45 to-transparent flex items-end justify-between p-2.5 sm:p-3">
-              <span class="text-xs sm:text-sm font-semibold text-white tracking-tight">Jugadora 04</span>
-              <span class="rounded-md bg-white/90 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-indigo-800">#04</span>
-            </div>
-          </div>
-          <div class="flex-1 min-w-0 min-h-44 sm:min-h-48 lg:min-h-52 flex items-center justify-center px-1">
-            <svg class="radar-chart w-full h-full min-w-[220px] sm:min-w-[260px] lg:min-w-[285px] max-w-none max-h-52" viewBox="0 0 340 230" role="img" aria-label="Radar de atributos de Jugadora 04"></svg>
-          </div>
-        </div>
-        <div class="attr-controls w-full lg:flex-1 lg:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 04"></div>
-      </article>
-
-      <!-- Jugadora 05 -->
-      <article data-player-id="05" class="group w-full flex flex-col lg:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
-        <div class="w-full lg:w-auto flex flex-row items-stretch gap-3 sm:gap-4 shrink-0">
-          <div class="relative w-36 sm:w-48 lg:w-52 min-h-40 sm:min-h-44 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0">
-            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-indigo-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-            </svg>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/45 to-transparent flex items-end justify-between p-2.5 sm:p-3">
-              <span class="text-xs sm:text-sm font-semibold text-white tracking-tight">Jugadora 05</span>
-              <span class="rounded-md bg-white/90 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-indigo-800">#05</span>
-            </div>
-          </div>
-          <div class="flex-1 min-w-0 min-h-44 sm:min-h-48 lg:min-h-52 flex items-center justify-center px-1">
-            <svg class="radar-chart w-full h-full min-w-[220px] sm:min-w-[260px] lg:min-w-[285px] max-w-none max-h-52" viewBox="0 0 340 230" role="img" aria-label="Radar de atributos de Jugadora 05"></svg>
-          </div>
-        </div>
-        <div class="attr-controls w-full lg:flex-1 lg:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 05"></div>
-      </article>
-
-      <!-- Jugadora 06 -->
-      <article data-player-id="06" class="group w-full flex flex-col lg:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
-        <div class="w-full lg:w-auto flex flex-row items-stretch gap-3 sm:gap-4 shrink-0">
-          <div class="relative w-36 sm:w-48 lg:w-52 min-h-40 sm:min-h-44 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0">
-            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-indigo-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-            </svg>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/45 to-transparent flex items-end justify-between p-2.5 sm:p-3">
-              <span class="text-xs sm:text-sm font-semibold text-white tracking-tight">Jugadora 06</span>
-              <span class="rounded-md bg-white/90 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-indigo-800">#06</span>
-            </div>
-          </div>
-          <div class="flex-1 min-w-0 min-h-44 sm:min-h-48 lg:min-h-52 flex items-center justify-center px-1">
-            <svg class="radar-chart w-full h-full min-w-[220px] sm:min-w-[260px] lg:min-w-[285px] max-w-none max-h-52" viewBox="0 0 340 230" role="img" aria-label="Radar de atributos de Jugadora 06"></svg>
-          </div>
-        </div>
-        <div class="attr-controls w-full lg:flex-1 lg:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 06"></div>
-      </article>
-
-      <!-- Jugadora 07 -->
-      <article data-player-id="07" class="group w-full flex flex-col lg:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
-        <div class="w-full lg:w-auto flex flex-row items-stretch gap-3 sm:gap-4 shrink-0">
-          <div class="relative w-36 sm:w-48 lg:w-52 min-h-40 sm:min-h-44 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0">
-            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-indigo-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-            </svg>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/45 to-transparent flex items-end justify-between p-2.5 sm:p-3">
-              <span class="text-xs sm:text-sm font-semibold text-white tracking-tight">Jugadora 07</span>
-              <span class="rounded-md bg-white/90 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-indigo-800">#07</span>
-            </div>
-          </div>
-          <div class="flex-1 min-w-0 min-h-44 sm:min-h-48 lg:min-h-52 flex items-center justify-center px-1">
-            <svg class="radar-chart w-full h-full min-w-[220px] sm:min-w-[260px] lg:min-w-[285px] max-w-none max-h-52" viewBox="0 0 340 230" role="img" aria-label="Radar de atributos de Jugadora 07"></svg>
-          </div>
-        </div>
-        <div class="attr-controls w-full lg:flex-1 lg:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 07"></div>
-      </article>
-
-      <!-- Jugadora 08 -->
-      <article data-player-id="08" class="group w-full flex flex-col lg:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
-        <div class="w-full lg:w-auto flex flex-row items-stretch gap-3 sm:gap-4 shrink-0">
-          <div class="relative w-36 sm:w-48 lg:w-52 min-h-40 sm:min-h-44 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0">
-            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-indigo-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-            </svg>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/45 to-transparent flex items-end justify-between p-2.5 sm:p-3">
-              <span class="text-xs sm:text-sm font-semibold text-white tracking-tight">Jugadora 08</span>
-              <span class="rounded-md bg-white/90 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-indigo-800">#08</span>
-            </div>
-          </div>
-          <div class="flex-1 min-w-0 min-h-44 sm:min-h-48 lg:min-h-52 flex items-center justify-center px-1">
-            <svg class="radar-chart w-full h-full min-w-[220px] sm:min-w-[260px] lg:min-w-[285px] max-w-none max-h-52" viewBox="0 0 340 230" role="img" aria-label="Radar de atributos de Jugadora 08"></svg>
-          </div>
-        </div>
-        <div class="attr-controls w-full lg:flex-1 lg:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 08"></div>
-      </article>
-
-      <!-- Jugadora 09 -->
-      <article data-player-id="09" class="group w-full flex flex-col lg:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
-        <div class="w-full lg:w-auto flex flex-row items-stretch gap-3 sm:gap-4 shrink-0">
-          <div class="relative w-36 sm:w-48 lg:w-52 min-h-40 sm:min-h-44 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0">
-            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-indigo-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-            </svg>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/45 to-transparent flex items-end justify-between p-2.5 sm:p-3">
-              <span class="text-xs sm:text-sm font-semibold text-white tracking-tight">Jugadora 09</span>
-              <span class="rounded-md bg-white/90 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-indigo-800">#09</span>
-            </div>
-          </div>
-          <div class="flex-1 min-w-0 min-h-44 sm:min-h-48 lg:min-h-52 flex items-center justify-center px-1">
-            <svg class="radar-chart w-full h-full min-w-[220px] sm:min-w-[260px] lg:min-w-[285px] max-w-none max-h-52" viewBox="0 0 340 230" role="img" aria-label="Radar de atributos de Jugadora 09"></svg>
-          </div>
-        </div>
-        <div class="attr-controls w-full lg:flex-1 lg:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 09"></div>
-      </article>
-
-      <!-- Jugadora 10 -->
-      <article data-player-id="10" class="group w-full flex flex-col lg:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
-        <div class="w-full lg:w-auto flex flex-row items-stretch gap-3 sm:gap-4 shrink-0">
-          <div class="relative w-36 sm:w-48 lg:w-52 min-h-40 sm:min-h-44 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0">
-            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-indigo-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-            </svg>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/45 to-transparent flex items-end justify-between p-2.5 sm:p-3">
-              <span class="text-xs sm:text-sm font-semibold text-white tracking-tight">Jugadora 10</span>
-              <span class="rounded-md bg-white/90 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-indigo-800">#10</span>
-            </div>
-          </div>
-          <div class="flex-1 min-w-0 min-h-44 sm:min-h-48 lg:min-h-52 flex items-center justify-center px-1">
-            <svg class="radar-chart w-full h-full min-w-[220px] sm:min-w-[260px] lg:min-w-[285px] max-w-none max-h-52" viewBox="0 0 340 230" role="img" aria-label="Radar de atributos de Jugadora 10"></svg>
-          </div>
-        </div>
-        <div class="attr-controls w-full lg:flex-1 lg:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 10"></div>
-      </article>
-
-      <!-- Jugadora 11 -->
-      <article data-player-id="11" class="group w-full flex flex-col lg:flex-row items-stretch justify-between gap-4 rounded-2xl border border-indigo-100 bg-white p-3 sm:p-4 shadow-2xs transition-colors hover:border-indigo-200">
-        <div class="w-full lg:w-auto flex flex-row items-stretch gap-3 sm:gap-4 shrink-0">
-          <div class="relative w-36 sm:w-48 lg:w-52 min-h-40 sm:min-h-44 self-stretch rounded-xl bg-gradient-to-b from-indigo-100/70 to-slate-100 border border-indigo-200/70 flex items-center justify-center overflow-hidden shrink-0">
-            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-indigo-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9ZM4.5 19.25a7.5 7.5 0 0 1 15 0 .75.75 0 0 1-.75.75h-13.5a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
-            </svg>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/45 to-transparent flex items-end justify-between p-2.5 sm:p-3">
-              <span class="text-xs sm:text-sm font-semibold text-white tracking-tight">Jugadora 11</span>
-              <span class="rounded-md bg-white/90 px-1.5 sm:px-2 py-0.5 text-[10px] sm:text-[11px] font-bold text-indigo-800">#11</span>
-            </div>
-          </div>
-          <div class="flex-1 min-w-0 min-h-44 sm:min-h-48 lg:min-h-52 flex items-center justify-center px-1">
-            <svg class="radar-chart w-full h-full min-w-[220px] sm:min-w-[260px] lg:min-w-[285px] max-w-none max-h-52" viewBox="0 0 340 230" role="img" aria-label="Radar de atributos de Jugadora 11"></svg>
-          </div>
-        </div>
-        <div class="attr-controls w-full lg:flex-1 lg:max-w-xs self-center space-y-1.5" role="group" aria-label="Ajustar atributos de Jugadora 11"></div>
-      </article>
+  <!-- SECCIÓN 11 JUGADORAS -->
+  <section id="jugadoras" class="bg-white px-4 py-8 max-w-6xl mx-auto space-y-5">
+    <div class="border-b border-slate-200 pb-3">
+      <h2 class="text-xl font-extrabold text-slate-900">Jugadoras · Perfil Técnico y Radar SVG</h2>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1">
+        Cada atributo admite un único ajuste (<code class="font-mono">-</code> o <code class="font-mono">+</code>) por cada carga de página.
+      </p>
     </div>
+
+    <div id="players-container" class="space-y-4"></div>
   </section>
 
-  <!-- Lógica de radar chart SVG, RADAR_CONFIG_JSON, persistencia localStorage + Firestore y límite de 1 ajuste por atributo por carga de página -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script>
+    // =========================================================================
+    // 1. CLASIFICACIÓN (15 EQUIPOS) + CARGA DESDE ./ranking.json
+    // =========================================================================
+    const DEFAULT_TEAMS = [
+      { pos: 1, team: "C.F. Històrics de València", points: 34 },
+      { pos: 2, team: "C.D. Serranos 'B'", points: 31 },
+      { pos: 3, team: "Mislata C.F. 'B'", points: 29 },
+      { pos: 4, team: "Sporting Benimaclet C.F.", points: 27 },
+      { pos: 5, team: "C.F. Cracks", points: 25 },
+      { pos: 6, team: "Patacona C.F. 'B'", points: 23 },
+      { pos: 7, team: "C.D. Zafranar", points: 21 },
+      { pos: 8, team: "Unión Imposibles Beteró", points: 19 },
+      { pos: 9, team: "C.F. E-1 Valencia 'B'", points: 17 },
+      { pos: 10, team: "C.D. Malilla", points: 15 },
+      { pos: 11, team: "C.F. Campanar 'B'", points: 13 },
+      { pos: 12, team: "C.D. Monte-Sión", points: 11 },
+      { pos: 13, team: "Godella C.F. 'A'", points: 9 },
+      { pos: 14, team: "C.F. Torre Levante 'B'", points: 7 },
+      { pos: 15, team: "C.D.F.B. La Eliana 'B'", points: 5 }
+    ];
 
-    (function initGodellaRadarApp() {
-      const SVG_NS = 'http://www.w3.org/2000/svg';
-      const STORAGE_KEY = 'godella_valenta_radar_values_v1';
-      const SHARED_DOC_ID = 'godella_cf_a_radar_stats';
-      const ATTRIBUTES = [
-        { key: 'aceleracion', label: 'Aceleración' },
-        { key: 'pase', label: 'Pase' },
-        { key: 'tecnica', label: 'Técnica' },
-        { key: 'juego_limpio', label: 'Juego limpio' },
-        { key: 'disparo', label: 'Disparo' }
-      ];
-      const MIN_VALUE = 0;
-      const MAX_VALUE = 10;
-      const DEFAULT_VALUE = 5;
-      const CENTER_X = 170;
-      const CENTER_Y = 122;
-      const RADIUS = 62;
-      const GRID_LEVELS = [2.5, 5, 7.5, 10];
+    function renderRanking(teams, updatedAt = null, sourceLabel = "Clasificación local por defecto") {
+      const tbody = document.getElementById("ranking-tbody");
+      const metaEl = document.getElementById("ranking-meta");
+      const list = Array.isArray(teams) && teams.length > 0 ? teams.slice(0, 15) : DEFAULT_TEAMS;
 
-      // Estructura JSON embebida con los valores base (0-10) de las 11 jugadoras del Godella C.F. 'A'
-      const RADAR_CONFIG_JSON = {
-        club: "Godella C.F. 'A'",
-        competition: "Segona Regional Valenta · Grupo 1 · Temporada 2026/2027",
-        scale: {
-          min: MIN_VALUE,
-          max: MAX_VALUE,
-          default: DEFAULT_VALUE
-        },
-        players: {
-          "01": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
-          "02": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
-          "03": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
-          "04": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
-          "05": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
-          "06": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
-          "07": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
-          "08": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
-          "09": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
-          "10": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 },
-          "11": { aceleracion: 5, pase: 5, tecnica: 5, juego_limpio: 5, disparo: 5 }
+      tbody.innerHTML = list.map((row, idx) => {
+        const posNum = Number(row.pos) || (idx + 1);
+        const isGodella = posNum === 13 || /godella/i.test(String(row.team || ""));
+        const rowClass = isGodella
+          ? "bg-emerald-100 font-extrabold text-emerald-950 ring-1 ring-inset ring-emerald-400"
+          : (idx % 2 === 0 ? "bg-white text-slate-800" : "bg-slate-50 text-slate-800");
+
+        return `
+          <tr class="${rowClass}">
+            <td class="py-1.5 px-3 text-center tabular-nums">${posNum}</td>
+            <td class="py-1.5 px-3">${escapeHtml(String(row.team ?? ""))}</td>
+            <td class="py-1.5 px-3 text-right tabular-nums">${Number(row.points) || 0}</td>
+          </tr>
+        `;
+      }).join("");
+
+      if (updatedAt) {
+        const parsed = new Date(updatedAt);
+        const formatted = Number.isNaN(parsed.getTime()) ? updatedAt : parsed.toLocaleString("es-ES");
+        metaEl.textContent = `${sourceLabel} · Actualizado: ${formatted}`;
+      } else {
+        metaEl.textContent = sourceLabel;
+      }
+    }
+
+    async function syncRankingFromJson() {
+      renderRanking(DEFAULT_TEAMS, null, "Clasificación local por defecto");
+      try {
+        const response = await fetch("./ranking.json", { cache: "no-store" });
+        if (!response.ok) return;
+        const data = await response.json();
+        if (Array.isArray(data?.teams) && data.teams.length === 15) {
+          renderRanking(data.teams, data.updatedAt, "ranking.json");
         }
-      };
-
-      // Registro exclusivo de esta carga de página: un solo ajuste (+1 o -1) por atributo y jugadora
-      const usedInSession = {};
-      const playerRenderers = {};
-
-      let dbInstance = null;
-      let sharedDocRef = null;
-      let currentUser = null;
-      let isFirestoreReady = false;
-
-      function clampScore(value, fallback = DEFAULT_VALUE) {
-        const num = Number(value);
-        if (!Number.isFinite(num)) return fallback;
-        return Math.max(MIN_VALUE, Math.min(MAX_VALUE, Math.round(num)));
+      } catch (err) {
+        console.warn("No se pudo cargar ./ranking.json; se mantiene la clasificación local.", err);
       }
+    }
 
-      function createDefaultScores() {
-        const scores = {};
-        ATTRIBUTES.forEach((attr) => {
-          scores[attr.key] = DEFAULT_VALUE;
-        });
-        return scores;
+    // =========================================================================
+    // 2. 11 JUGADORAS · RADAR SVG (340x230, CENTRO 170,122, RADIO 62)
+    // =========================================================================
+    const ATTRIBUTES = ["RIT", "TIR", "PAS", "REG", "DEF"];
+    const STORAGE_KEY = "godella_valenta_radar_values_v1";
+
+    // Configuración externa opcional inyectable antes de cargar el script
+    const EXTERNAL_RADAR_CONFIG = (() => {
+      if (typeof window.RADAR_CONFIG_JSON === "string") {
+        try { return JSON.parse(window.RADAR_CONFIG_JSON); } catch (_) { return null; }
       }
-
-      function cloneScoresFromJson() {
-        const scoresByPlayer = {};
-        const jsonPlayers =
-          RADAR_CONFIG_JSON && typeof RADAR_CONFIG_JSON.players === 'object'
-            ? RADAR_CONFIG_JSON.players
-            : {};
-
-        for (let i = 1; i <= 11; i += 1) {
-          const id = String(i).padStart(2, '0');
-          const basePlayer = jsonPlayers[id] && typeof jsonPlayers[id] === 'object' ? jsonPlayers[id] : {};
-          const playerScores = {};
-          ATTRIBUTES.forEach((attr) => {
-            playerScores[attr.key] = clampScore(basePlayer[attr.key], DEFAULT_VALUE);
-          });
-          scoresByPlayer[id] = playerScores;
-        }
-        return scoresByPlayer;
+      if (window.RADAR_CONFIG_JSON && typeof window.RADAR_CONFIG_JSON === "object") {
+        return window.RADAR_CONFIG_JSON;
       }
-
-      function mergeScoresFromPayload(baseData, payload) {
-        if (!payload || typeof payload !== 'object') return;
-        const sourcePlayers =
-          payload.players && typeof payload.players === 'object' ? payload.players : payload;
-
-        Object.keys(baseData).forEach((playerId) => {
-          if (sourcePlayers[playerId] && typeof sourcePlayers[playerId] === 'object') {
-            ATTRIBUTES.forEach((attr) => {
-              if (Object.prototype.hasOwnProperty.call(sourcePlayers[playerId], attr.key)) {
-                baseData[playerId][attr.key] = clampScore(
-                  sourcePlayers[playerId][attr.key],
-                  baseData[playerId][attr.key]
-                );
-              }
-            });
-          }
-        });
-      }
-
-      function loadLocalScores() {
-        const data = cloneScoresFromJson();
-        try {
-          const raw = window.localStorage.getItem(STORAGE_KEY);
-          if (!raw) return data;
-          const parsed = JSON.parse(raw);
-          mergeScoresFromPayload(data, parsed);
-        } catch (error) {
-          // Mantener valores base si localStorage no está disponible o contiene JSON inválido
-        }
-        return data;
-      }
-
-      function syncJsonAndLocalStorage(data) {
-        if (RADAR_CONFIG_JSON && typeof RADAR_CONFIG_JSON.players === 'object') {
-          Object.keys(data).forEach((playerId) => {
-            if (!RADAR_CONFIG_JSON.players[playerId]) {
-              RADAR_CONFIG_JSON.players[playerId] = createDefaultScores();
-            }
-            ATTRIBUTES.forEach((attr) => {
-              RADAR_CONFIG_JSON.players[playerId][attr.key] = clampScore(data[playerId][attr.key]);
-            });
-          });
-        }
-
-        try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(RADAR_CONFIG_JSON));
-        } catch (error) {
-          // Ignorar restricciones de almacenamiento del navegador
-        }
-      }
-
-      async function persistSharedScores(data) {
-        syncJsonAndLocalStorage(data);
-        if (!isFirestoreReady || !currentUser || !sharedDocRef) return;
-
-        try {
-          await setDoc(
-            sharedDocRef,
-            {
-              club: "Godella C.F. 'A'",
-              players: RADAR_CONFIG_JSON.players,
-              updatedAt: Date.now()
-            },
-            { merge: true }
-          );
-        } catch (error) {
-          // La persistencia local y en memoria ya queda actualizada
-        }
-      }
-
-      function createSvgElement(tag, attrs = {}) {
-        const el = document.createElementNS(SVG_NS, tag);
-        Object.entries(attrs).forEach(([key, val]) => {
-          el.setAttribute(key, String(val));
-        });
-        return el;
-      }
-
-      function getRadarCoordinate(index, totalAxes, value, maxVal, radius) {
-        const angle = -Math.PI / 2 + (2 * Math.PI * index) / totalAxes;
-        const r = (clampScore(value) / maxVal) * radius;
-        return {
-          x: CENTER_X + r * Math.cos(angle),
-          y: CENTER_Y + r * Math.sin(angle)
-        };
-      }
-
-      function formatPolygonPoints(points) {
-        return points.map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(' ');
-      }
-
-      function renderRadarChart(svgEl, playerLabel, playerScores) {
-        if (!svgEl) return;
-        const values = ATTRIBUTES.map((attr) => clampScore(playerScores[attr.key]));
-        svgEl.innerHTML = '';
-        svgEl.setAttribute(
-          'aria-label',
-          `Radar de atributos de ${playerLabel}: ` +
-            ATTRIBUTES.map((attr, idx) => `${attr.label} ${values[idx]}/10`).join(', ')
-        );
-
-        // Anillos pentagonales de referencia (escala 0 a 10)
-        GRID_LEVELS.forEach((level) => {
-          const ringPoints = ATTRIBUTES.map((_, idx) =>
-            getRadarCoordinate(idx, ATTRIBUTES.length, level, MAX_VALUE, RADIUS)
-          );
-          svgEl.appendChild(
-            createSvgElement('polygon', {
-              points: formatPolygonPoints(ringPoints),
-              fill: level === MAX_VALUE ? '#f8fafc' : 'none',
-              stroke: level === MAX_VALUE ? '#cbd5e1' : '#e2e8f0',
-              'stroke-width': level === MAX_VALUE ? '1.1' : '0.8',
-              'stroke-dasharray': level < MAX_VALUE ? '2,2' : 'none'
-            })
-          );
-        });
-
-        // Ejes desde el centro hasta el límite 10
-        ATTRIBUTES.forEach((_, idx) => {
-          const axisEnd = getRadarCoordinate(idx, ATTRIBUTES.length, MAX_VALUE, MAX_VALUE, RADIUS);
-          svgEl.appendChild(
-            createSvgElement('line', {
-              x1: CENTER_X,
-              y1: CENTER_Y,
-              x2: axisEnd.x.toFixed(1),
-              y2: axisEnd.y.toFixed(1),
-              stroke: '#cbd5e1',
-              'stroke-width': '0.8'
-            })
-          );
-        });
-
-        // Polígono del rendimiento actual
-        const valuePoints = values.map((val, idx) =>
-          getRadarCoordinate(idx, ATTRIBUTES.length, val, MAX_VALUE, RADIUS)
-        );
-        svgEl.appendChild(
-          createSvgElement('polygon', {
-            points: formatPolygonPoints(valuePoints),
-            fill: 'rgba(79, 70, 229, 0.24)',
-            stroke: '#4f46e5',
-            'stroke-width': '1.6',
-            'stroke-linejoin': 'round'
-          })
-        );
-
-        // Vértices del polígono actual
-        valuePoints.forEach((pt) => {
-          svgEl.appendChild(
-            createSvgElement('circle', {
-              cx: pt.x.toFixed(1),
-              cy: pt.y.toFixed(1),
-              r: '2.4',
-              fill: '#4338ca',
-              stroke: '#ffffff',
-              'stroke-width': '0.9'
-            })
-          );
-        });
-
-        // Etiquetas de los 5 atributos con margen exterior para evitar recortes
-        ATTRIBUTES.forEach((attr, idx) => {
-          const labelPos = getRadarCoordinate(
-            idx,
-            ATTRIBUTES.length,
-            MAX_VALUE + 2.7,
-            MAX_VALUE,
-            RADIUS
-          );
-          const clampedX = Math.max(8, Math.min(332, labelPos.x));
-          const clampedY = Math.max(14, Math.min(220, labelPos.y));
-          let textAnchor = 'middle';
-          if (clampedX < CENTER_X - 14) textAnchor = 'end';
-          else if (clampedX > CENTER_X + 14) textAnchor = 'start';
-
-          const dy =
-            clampedY < CENTER_Y - RADIUS * 0.75
-              ? '-2'
-              : clampedY > CENTER_Y + RADIUS * 0.75
-                ? '7'
-                : '3.5';
-
-          const labelEl = createSvgElement('text', {
-            x: clampedX.toFixed(1),
-            y: clampedY.toFixed(1),
-            dy,
-            'text-anchor': textAnchor,
-            fill: '#334155',
-            'font-size': '10',
-            'font-weight': '600'
-          });
-          labelEl.textContent = attr.label;
-          svgEl.appendChild(labelEl);
-        });
-      }
-
-      const allScores = loadLocalScores();
-      syncJsonAndLocalStorage(allScores);
-
-      function refreshAllPlayers() {
-        Object.keys(playerRenderers).forEach((playerId) => {
-          playerRenderers[playerId]();
-        });
-      }
-
-      document.querySelectorAll('article[data-player-id]').forEach((card) => {
-        const playerId = card.getAttribute('data-player-id');
-        const playerLabel = `Jugadora ${playerId}`;
-        const radarSvg = card.querySelector('svg.radar-chart');
-        const controlsBox = card.querySelector('.attr-controls');
-
-        if (!allScores[playerId]) {
-          allScores[playerId] = createDefaultScores();
-        }
-        usedInSession[playerId] = {};
-
-        const controlRefs = {};
-
-        function refreshPlayerCard() {
-          const playerScores = allScores[playerId];
-          renderRadarChart(radarSvg, playerLabel, playerScores);
-
-          ATTRIBUTES.forEach((attr) => {
-            const score = clampScore(playerScores[attr.key]);
-            const alreadyUsed = Boolean(usedInSession[playerId][attr.key]);
-            const ref = controlRefs[attr.key];
-            if (!ref) return;
-
-            ref.scoreText.textContent = `${score}/${MAX_VALUE}`;
-
-            const disableMinus = alreadyUsed || score <= MIN_VALUE;
-            const disablePlus = alreadyUsed || score >= MAX_VALUE;
-
-            ref.minusBtn.disabled = disableMinus;
-            ref.plusBtn.disabled = disablePlus;
-            ref.minusBtn.setAttribute('aria-disabled', String(disableMinus));
-            ref.plusBtn.setAttribute('aria-disabled', String(disablePlus));
-          });
-        }
-
-        playerRenderers[playerId] = refreshPlayerCard;
-
-        controlsBox.innerHTML = '';
-
-        ATTRIBUTES.forEach((attr) => {
-          const row = document.createElement('div');
-          row.className =
-            'flex items-center justify-between gap-2 rounded-lg bg-slate-50/90 border border-slate-200/80 px-2.5 py-1 text-xs';
-
-          const nameSpan = document.createElement('span');
-          nameSpan.className = 'font-medium text-slate-700 truncate';
-          nameSpan.textContent = attr.label;
-
-          const rightControls = document.createElement('div');
-          rightControls.className = 'flex items-center gap-1.5 shrink-0';
-
-          const minusBtn = document.createElement('button');
-          minusBtn.type = 'button';
-          minusBtn.className =
-            'w-5 h-5 rounded-md border border-slate-300 bg-white text-slate-700 font-bold leading-none flex items-center justify-center hover:bg-slate-100 active:scale-95 transition disabled:opacity-35 disabled:cursor-not-allowed disabled:pointer-events-none';
-          minusBtn.textContent = '-';
-          minusBtn.setAttribute('aria-label', `Restar 1 a ${attr.label} de ${playerLabel}`);
-
-          const scoreText = document.createElement('span');
-          scoreText.className = 'w-9 text-center font-bold text-indigo-800 tabular-nums';
-          scoreText.textContent = `${clampScore(allScores[playerId][attr.key])}/${MAX_VALUE}`;
-
-          const plusBtn = document.createElement('button');
-          plusBtn.type = 'button';
-          plusBtn.className =
-            'w-5 h-5 rounded-md border border-indigo-200 bg-indigo-50 text-indigo-700 font-bold leading-none flex items-center justify-center hover:bg-indigo-100 active:scale-95 transition disabled:opacity-35 disabled:cursor-not-allowed disabled:pointer-events-none';
-          plusBtn.textContent = '+';
-          plusBtn.setAttribute('aria-label', `Sumar 1 a ${attr.label} de ${playerLabel}`);
-
-          function handleStep(delta) {
-            if (usedInSession[playerId][attr.key]) return;
-            const current = clampScore(allScores[playerId][attr.key]);
-            const updated = clampScore(current + delta);
-            if (updated === current) return;
-
-            allScores[playerId][attr.key] = updated;
-            usedInSession[playerId][attr.key] = true;
-            refreshPlayerCard();
-            void persistSharedScores(allScores);
-          }
-
-          minusBtn.addEventListener('click', () => handleStep(-1));
-          plusBtn.addEventListener('click', () => handleStep(1));
-
-          controlRefs[attr.key] = { minusBtn, plusBtn, scoreText };
-
-          rightControls.appendChild(minusBtn);
-          rightControls.appendChild(scoreText);
-          rightControls.appendChild(plusBtn);
-
-          row.appendChild(nameSpan);
-          row.appendChild(rightControls);
-          controlsBox.appendChild(row);
-        });
-
-        refreshPlayerCard();
-      });
-
-      async function initSharedFirestoreSync() {
-        try {
-          if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-            return;
-          }
-          const firebaseConfig =
-            typeof __firebase_config === 'string'
-              ? JSON.parse(__firebase_config)
-              : __firebase_config;
-          if (!firebaseConfig || !firebaseConfig.apiKey) {
-            return;
-          }
-
-          const appId =
-            typeof __app_id !== 'undefined' && __app_id ? __app_id : 'godella-valenta-app';
-          const app = initializeApp(firebaseConfig);
-          const auth = getAuth(app);
-          dbInstance = getFirestore(app);
-
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await signInWithCustomToken(auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(auth);
-          }
-
-          currentUser = auth.currentUser;
-          if (!currentUser) return;
-
-          sharedDocRef = doc(
-            dbInstance,
-            'artifacts',
-            appId,
-            'public',
-            'data',
-            'godella_radar_players',
-            SHARED_DOC_ID
-          );
-          isFirestoreReady = true;
-
-          const existingSnap = await getDoc(sharedDocRef);
-          if (existingSnap.exists()) {
-            mergeScoresFromPayload(allScores, existingSnap.data());
-            syncJsonAndLocalStorage(allScores);
-            refreshAllPlayers();
-          } else {
-            await persistSharedScores(allScores);
-          }
-
-          onSnapshot(
-            sharedDocRef,
-            (snapshot) => {
-              if (!snapshot.exists()) return;
-              mergeScoresFromPayload(allScores, snapshot.data());
-              syncJsonAndLocalStorage(allScores);
-              refreshAllPlayers();
-            },
-            () => {
-              // Mantener sincronización local ante error de suscripción en tiempo real
-            }
-          );
-        } catch (error) {
-          isFirestoreReady = false;
-        }
-      }
-
-      void initSharedFirestoreSync();
+      return null;
     })();
+
+    const DEFAULT_PLAYERS = [
+      { id: "p01", dorsal: 1, name: "Jugadora 01", role: "POR", stats: { RIT: 68, TIR: 52, PAS: 72, REG: 60, DEF: 82 } },
+      { id: "p02", dorsal: 2, name: "Jugadora 02", role: "LD",  stats: { RIT: 78, TIR: 58, PAS: 74, REG: 73, DEF: 79 } },
+      { id: "p03", dorsal: 3, name: "Jugadora 03", role: "DFC", stats: { RIT: 70, TIR: 50, PAS: 71, REG: 64, DEF: 84 } },
+      { id: "p04", dorsal: 4, name: "Jugadora 04", role: "DFC", stats: { RIT: 72, TIR: 54, PAS: 73, REG: 66, DEF: 83 } },
+      { id: "p05", dorsal: 5, name: "Jugadora 05", role: "LI",  stats: { RIT: 79, TIR: 61, PAS: 75, REG: 75, DEF: 77 } },
+      { id: "p06", dorsal: 6, name: "Jugadora 06", role: "MCD", stats: { RIT: 74, TIR: 65, PAS: 82, REG: 77, DEF: 78 } },
+      { id: "p07", dorsal: 7, name: "Jugadora 07", role: "ED",  stats: { RIT: 85, TIR: 76, PAS: 77, REG: 84, DEF: 56 } },
+      { id: "p08", dorsal: 8, name: "Jugadora 08", role: "MC",  stats: { RIT: 76, TIR: 72, PAS: 85, REG: 81, DEF: 70 } },
+      { id: "p09", dorsal: 9, name: "Jugadora 09", role: "DC",  stats: { RIT: 82, TIR: 86, PAS: 70, REG: 79, DEF: 48 } },
+      { id: "p10", dorsal: 10, name: "Jugadora 10", role: "MCO", stats: { RIT: 80, TIR: 79, PAS: 84, REG: 86, DEF: 55 } },
+      { id: "p11", dorsal: 11, name: "Jugadora 11", role: "EI",  stats: { RIT: 86, TIR: 75, PAS: 76, REG: 85, DEF: 54 } }
+    ];
+
+    function clampStat(v) {
+      const n = Number(v);
+      if (Number.isNaN(n)) return 50;
+      return Math.max(1, Math.min(99, Math.round(n)));
+    }
+
+    function loadInitialPlayers() {
+      let savedMap = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) savedMap = JSON.parse(raw);
+      } catch (_) {
+        savedMap = null;
+      }
+
+      return DEFAULT_PLAYERS.map((p) => {
+        const fromExternal = EXTERNAL_RADAR_CONFIG && EXTERNAL_RADAR_CONFIG[p.id];
+        const fromStorage = savedMap && savedMap[p.id];
+        const merged = { ...p.stats };
+
+        for (const attr of ATTRIBUTES) {
+          if (fromStorage && typeof fromStorage[attr] !== "undefined") {
+            merged[attr] = clampStat(fromStorage[attr]);
+          }
+          if (fromExternal && typeof fromExternal[attr] !== "undefined") {
+            merged[attr] = clampStat(fromExternal[attr]);
+          }
+        }
+        return { ...p, stats: merged };
+      });
+    }
+
+    function savePlayersToStorage(players) {
+      const map = {};
+      for (const p of players) {
+        map[p.id] = { ...p.stats };
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+      } catch (_) {}
+
+      // Hook opcional para sincronizar con Firestore si el usuario lo expone en window
+      if (typeof window.syncRadarToFirestore === "function") {
+        try {
+          window.syncRadarToFirestore(map);
+        } catch (err) {
+          console.warn("Error al sincronizar con Firestore:", err);
+        }
+      }
+    }
+
+    const playersState = loadInitialPlayers();
+    // Registra un solo ajuste (- o +) por atributo y jugadora en cada carga de página
+    const adjustedThisLoad = new Set();
+
+    function radarPoint(index, value, maxRadius = 62) {
+      const cx = 170;
+      const cy = 122;
+      const angle = -Math.PI / 2 + (index * 2 * Math.PI) / ATTRIBUTES.length;
+      const r = (clampStat(value) / 100) * maxRadius;
+      return {
+        x: cx + r * Math.cos(angle),
+        y: cy + r * Math.sin(angle)
+      };
+    }
+
+    function buildRadarSvg(stats) {
+      const cx = 170;
+      const cy = 122;
+      const radius = 62;
+      const rings = [0.25, 0.5, 0.75, 1];
+
+      const ringPolygons = rings.map((ratio) => {
+        const pts = ATTRIBUTES.map((_, i) => {
+          const angle = -Math.PI / 2 + (i * 2 * Math.PI) / ATTRIBUTES.length;
+          const x = cx + radius * ratio * Math.cos(angle);
+          const y = cy + radius * ratio * Math.sin(angle);
+          return `${x.toFixed(1)},${y.toFixed(1)}`;
+        }).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="#cbd5e1" stroke-width="1" />`;
+      }).join("");
+
+      const axesAndLabels = ATTRIBUTES.map((attr, i) => {
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / ATTRIBUTES.length;
+        const endX = cx + radius * Math.cos(angle);
+        const endY = cy + radius * Math.sin(angle);
+        const labelR = radius + 24;
+        const lx = cx + labelR * Math.cos(angle);
+        const ly = cy + labelR * Math.sin(angle);
+        const val = clampStat(stats[attr]);
+
+        return `
+          <line x1="${cx}" y1="${cy}" x2="${endX.toFixed(1)}" y2="${endY.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />
+          <text x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#0f172a">${attr}</text>
+          <text x="${lx.toFixed(1)}" y="${(ly + 8).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="600" fill="#047857">${val}</text>
+        `;
+      }).join("");
+
+      const dataPoints = ATTRIBUTES.map((attr, i) => radarPoint(i, stats[attr], radius));
+      const polyPoints = dataPoints.map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
+      const dots = dataPoints.map((pt) =>
+        `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />`
+      ).join("");
+
+      return `
+        <svg viewBox="0 0 340 230" width="340" height="230" class="w-full max-w-[340px] h-auto block mx-auto" role="img" aria-label="Gráfico de radar de atributos">
+          ${ringPolygons}
+          ${axesAndLabels}
+          <polygon points="${polyPoints}" fill="rgba(16, 185, 129, 0.28)" stroke="#059669" stroke-width="2" />
+          ${dots}
+        </svg>
+      `;
+    }
+
+    function renderPlayers() {
+      const container = document.getElementById("players-container");
+
+      container.innerHTML = playersState.map((player) => {
+        const controlsHtml = ATTRIBUTES.map((attr) => {
+          const key = `${player.id}:${attr}`;
+          const locked = adjustedThisLoad.has(key);
+          const val = clampStat(player.stats[attr]);
+
+          return `
+            <div class="flex items-center justify-between gap-2 rounded border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-slate-800 w-8">${attr}</span>
+                <span class="font-mono font-semibold text-emerald-700 tabular-nums">${val}</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <button
+                  type="button"
+                  data-player-id="${player.id}"
+                  data-attr="${attr}"
+                  data-delta="-1"
+                  ${locked ? "disabled" : ""}
+                  class="stat-btn w-6 h-6 rounded border border-slate-300 font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed"
+                  aria-label="Restar 1 a ${attr} de ${player.name}"
+                >-</button>
+                <button
+                  type="button"
+                  data-player-id="${player.id}"
+                  data-attr="${attr}"
+                  data-delta="1"
+                  ${locked ? "disabled" : ""}
+                  class="stat-btn w-6 h-6 rounded border border-slate-300 font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-35 disabled:cursor-not-allowed"
+                  aria-label="Sumar 1 a ${attr} de ${player.name}"
+                >+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="player-grass-card rounded-xl border border-emerald-900/40 p-4 shadow-md">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <!-- Silueta + Nombre y Dorsal visibles permanentemente -->
+              <div class="lg:col-span-4 flex items-center gap-4 text-white">
+                <div class="shrink-0 w-16 h-20 rounded-lg bg-emerald-950/80 border border-emerald-400/30 flex items-center justify-center">
+                  <svg viewBox="0 0 64 80" class="w-12 h-16 text-emerald-300" fill="currentColor" aria-hidden="true">
+                    <circle cx="32" cy="16" r="9" />
+                    <path d="M16 34c0-6.5 7.2-11 16-11s16 4.5 16 11v12h-7v26h-8V52h-6v20h-8V46h-7V34z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block rounded bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-xs font-mono font-bold text-emerald-200">
+                    #${String(player.dorsal).padStart(2, "0")} · ${player.role}
+                  </span>
+                  <h3 class="text-lg font-extrabold tracking-tight text-white mt-1">
+                    ${escapeHtml(player.name)}
+                  </h3>
+                  <p class="text-xs text-emerald-100/80">Godella C.F. 'A'</p>
+                </div>
+              </div>
+
+              <!-- Radar SVG + Controles -/+ -->
+              <div class="lg:col-span-8 radar-panel rounded-xl p-3 border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                <div class="md:col-span-7">
+                  ${buildRadarSvg(player.stats)}
+                </div>
+                <div class="md:col-span-5 space-y-1.5">
+                  ${controlsHtml}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".stat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const playerId = btn.getAttribute("data-player-id");
+          const attr = btn.getAttribute("data-attr");
+          const delta = Number(btn.getAttribute("data-delta"));
+          const lockKey = `${playerId}:${attr}`;
+
+          if (adjustedThisLoad.has(lockKey)) return;
+
+          const target = playersState.find((p) => p.id === playerId);
+          if (!target || !ATTRIBUTES.includes(attr)) return;
+
+          target.stats[attr] = clampStat(target.stats[attr] + delta);
+          adjustedThisLoad.add(lockKey);
+          savePlayersToStorage(playersState);
+          renderPlayers();
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    syncRankingFromJson();
+    renderPlayers();
   </script>
 </body>
 </html>
