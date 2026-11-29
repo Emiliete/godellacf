@@ -7,43 +7,43 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     html, body {
-      background-color: #ffffff;
-      color: #0f172a;
+      background-color: #fdfcf8;
+      color: #1e293b;
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
   </style>
 </head>
-<body class="bg-white text-slate-900 antialiased">
+<body class="bg-[#fdfcf8] text-slate-800 antialiased">
   <!-- PRIMERA PANTALLA: CLASIFICACIÓN 15 EQUIPOS -->
-  <section class="min-h-screen flex flex-col justify-between bg-white px-4 py-4 max-w-6xl mx-auto">
-    <header class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-2 bg-white">
+  <section class="min-h-screen flex flex-col justify-between bg-[#fdfcf8] px-4 py-4 max-w-6xl mx-auto">
+    <header class="flex flex-wrap items-baseline justify-between gap-2 border-b border-emerald-200/80 pb-2 bg-[#f0fdf4] px-3 py-2 rounded-lg">
       <div>
         <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">
           Segona Regional Valenta · Grupo 1 (FFCV) · Temporada 2026/2027
         </p>
-        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-800">
           Godella C.F. 'A' — Clasificación y Plantilla
         </h1>
       </div>
-      <div id="ranking-meta" class="text-xs text-slate-500">
+      <div id="ranking-meta" class="text-xs text-slate-600">
         Fuente: Clasificación local por defecto
       </div>
     </header>
 
-    <div class="my-2 overflow-x-auto rounded-lg border border-slate-200 bg-white">
-      <table class="w-full text-left border-collapse text-xs sm:text-sm bg-white">
+    <div class="my-2 overflow-x-auto rounded-lg border border-slate-200/90 bg-[#ffffff]">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm bg-[#ffffff]">
         <thead>
-          <tr class="bg-white text-slate-900 border-b border-slate-300">
+          <tr class="bg-[#eef6f1] text-slate-800 border-b border-emerald-200/80">
             <th class="py-1.5 px-3 w-14 text-center font-bold">Pos</th>
             <th class="py-1.5 px-3 font-bold">Equipo</th>
             <th class="py-1.5 px-3 w-20 text-right font-bold">Pts</th>
           </tr>
         </thead>
-        <tbody id="ranking-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
+        <tbody id="ranking-tbody" class="divide-y divide-slate-100 bg-[#ffffff]"></tbody>
       </table>
     </div>
 
-    <footer class="flex items-center justify-between text-xs text-slate-500 pt-1 bg-white">
+    <footer class="flex items-center justify-between text-xs text-slate-600 pt-1 bg-[#f8fafc] px-3 py-2 rounded-lg border border-slate-200/70">
       <span>Fila 13 destacada: <strong>Godella C.F. 'A'</strong></span>
       <a href="#jugadoras" class="font-semibold text-emerald-700 hover:underline">
         Ver jugadoras y radares ↓
@@ -52,16 +52,44 @@
   </section>
 
   <!-- SECCIÓN JUGADORAS -->
-  <section id="jugadoras" class="bg-white px-4 py-8 max-w-6xl mx-auto space-y-5">
-    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-3 bg-white">
-      <h2 class="text-xl font-extrabold text-slate-900">Jugadoras · Perfil y Radar SVG</h2>
-      <span id="squad-meta" class="text-xs text-slate-500">Fuente plantilla: Datos locales por defecto</span>
+  <section id="jugadoras" class="bg-[#fdfcf8] px-4 py-8 max-w-6xl mx-auto space-y-4">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-emerald-200/80 pb-3 bg-[#f0fdf4] px-4 py-3 rounded-lg">
+      <h2 class="text-xl font-extrabold text-slate-800">Jugadoras · Radar SVG</h2>
+      <span id="squad-meta" class="text-xs text-slate-600">Fuente plantilla: Datos locales por defecto</span>
     </div>
 
-    <div id="players-container" class="space-y-4 bg-white"></div>
+    <div id="players-container" class="space-y-3 bg-[#fdfcf8]"></div>
   </section>
 
   <script>
+    // =========================================================================
+    // UTILIDAD DE FORMATO: NOMBRE Y APELLIDOS EN MINÚSCULAS CON INICIAL MAYÚSCULA
+    // =========================================================================
+    const LOWERCASE_WORDS = new Set(["de", "del", "la", "las", "los", "y", "e", "i"]);
+
+    function formatTitleCaseName(rawName) {
+      const cleaned = String(rawName || "").replace(/\s+/g, " ").trim();
+      if (!cleaned) return "";
+
+      return cleaned
+        .toLocaleLowerCase("es-ES")
+        .split(" ")
+        .map((word, idx) => {
+          if (!word) return "";
+          return word
+            .split("-")
+            .map((part, pIdx) => {
+              if (!part) return "";
+              if (idx > 0 && pIdx === 0 && LOWERCASE_WORDS.has(part)) {
+                return part;
+              }
+              return part.charAt(0).toLocaleUpperCase("es-ES") + part.slice(1);
+            })
+            .join("-");
+        })
+        .join(" ");
+    }
+
     // =========================================================================
     // 1. CLASIFICACIÓN (15 EQUIPOS) + CARGA DESDE ./ranking.json
     // =========================================================================
@@ -92,8 +120,8 @@
         const posNum = Number(row.pos) || (idx + 1);
         const isGodella = posNum === 13 || /godella/i.test(String(row.team || ""));
         const rowClass = isGodella
-          ? "bg-white font-extrabold text-emerald-700 ring-1 ring-inset ring-emerald-500"
-          : "bg-white text-slate-800";
+          ? "bg-[#fef9c3] font-extrabold text-emerald-900 ring-1 ring-inset ring-emerald-300"
+          : (idx % 2 === 0 ? "bg-[#ffffff] text-slate-800" : "bg-[#f8fafc] text-slate-800");
 
         return `
           <tr class="${rowClass}">
@@ -185,7 +213,7 @@
             merged[attr] = clampStat(fromExternal[attr]);
           }
         }
-        return { ...p, stats: merged };
+        return { ...p, name: formatTitleCaseName(p.name), stats: merged };
       });
     }
 
@@ -229,22 +257,22 @@
 
         return `
           <line x1="${cx}" y1="${cy}" x2="${endX.toFixed(1)}" y2="${endY.toFixed(1)}" stroke="#cbd5e1" stroke-width="1" />
-          <text x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#0f172a">${attr}</text>
-          <text x="${lx.toFixed(1)}" y="${(ly + 8).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="600" fill="#047857">${val}</text>
+          <text x="${lx.toFixed(1)}" y="${(ly - 5).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="11" font-weight="700" fill="#1e293b">${attr}</text>
+          <text x="${lx.toFixed(1)}" y="${(ly + 8).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="10" font-weight="600" fill="#0f766e">${val}</text>
         `;
       }).join("");
 
       const dataPoints = ATTRIBUTES.map((attr, i) => radarPoint(i, stats[attr], radius));
       const polyPoints = dataPoints.map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
       const dots = dataPoints.map((pt) =>
-        `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.5" fill="#059669" stroke="#ffffff" stroke-width="1.5" />`
+        `<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="3.5" fill="#5eead4" stroke="#0f766e" stroke-width="1.5" />`
       ).join("");
 
       return `
-        <svg viewBox="0 0 340 230" width="340" height="230" class="w-full max-w-[340px] h-auto block mx-auto bg-white" role="img" aria-label="Gráfico de radar de atributos">
+        <svg viewBox="0 0 340 230" width="340" height="230" class="w-full max-w-[340px] h-auto block bg-[#ffffff] rounded-lg" role="img" aria-label="Gráfico de radar de atributos">
           ${ringPolygons}
           ${axesAndLabels}
-          <polygon points="${polyPoints}" fill="rgba(16, 185, 129, 0.25)" stroke="#059669" stroke-width="2" />
+          <polygon points="${polyPoints}" fill="rgba(153, 246, 228, 0.55)" stroke="#2dd4bf" stroke-width="2" />
           ${dots}
         </svg>
       `;
@@ -253,31 +281,24 @@
     function renderPlayers() {
       const container = document.getElementById("players-container");
 
-      container.innerHTML = playersState.map((player) => {
+      container.innerHTML = playersState.map((player, idx) => {
+        const cardTone = idx % 2 === 0 ? "bg-[#f0fdf4]" : "bg-[#f8fafc]";
+
         return `
-          <article class="bg-white rounded-xl border border-slate-200 p-4">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-white">
-              <!-- Foto / Silueta ampliada + Nombre y Dorsal visibles permanentemente -->
-              <div class="lg:col-span-7 flex items-center gap-5 bg-white text-slate-900">
-                <div class="shrink-0 w-28 h-36 sm:w-32 sm:h-40 rounded-xl bg-white border border-slate-200 flex items-center justify-center">
-                  <svg viewBox="0 0 64 80" class="w-20 h-28 sm:w-24 sm:h-32 text-emerald-700" fill="currentColor" aria-hidden="true">
-                    <circle cx="32" cy="16" r="9" />
-                    <path d="M16 34c0-6.5 7.2-11 16-11s16 4.5 16 11v12h-7v26h-8V52h-6v20h-8V46h-7V34z" />
-                  </svg>
-                </div>
-                <div class="bg-white space-y-1.5">
-                  <span class="inline-block rounded bg-white border border-emerald-600/40 px-2.5 py-0.5 text-xs font-mono font-bold text-emerald-700">
-                    #${String(player.dorsal).padStart(2, "0")} · ${escapeHtml(player.role)}
-                  </span>
-                  <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
-                    ${escapeHtml(player.name)}
-                  </h3>
-                  <p class="text-xs sm:text-sm text-slate-500">Godella C.F. 'A' · Segona Regional Valenta</p>
-                </div>
+          <article class="${cardTone} rounded-xl border border-slate-200/90 px-4 py-3">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <!-- Nombre y apellidos + dorsal/rol en la misma fila -->
+              <div class="flex-1 min-w-0 flex flex-wrap items-center gap-3">
+                <span class="inline-block rounded-full bg-[#fef9c3] border border-amber-200 px-2.5 py-0.5 text-xs font-mono font-bold text-slate-800">
+                  #${String(player.dorsal).padStart(2, "0")} · ${escapeHtml(player.role)}
+                </span>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-800 truncate">
+                  ${escapeHtml(formatTitleCaseName(player.name))}
+                </h3>
               </div>
 
-              <!-- Radar SVG -->
-              <div class="lg:col-span-5 bg-white rounded-xl p-2 border border-slate-200 flex items-center justify-center">
+              <!-- Radar SVG a la derecha en la misma fila -->
+              <div class="shrink-0 bg-[#ffffff] rounded-xl p-1.5 border border-slate-200/80">
                 ${buildRadarSvg(player.stats)}
               </div>
             </div>
@@ -297,14 +318,14 @@
         const basePlayers = loadInitialPlayers();
         playersState = data.players.map((remotePlayer, idx) => {
           const fallback = basePlayers[idx] || basePlayers[basePlayers.length - 1];
-          const cleanName = String(remotePlayer?.name || fallback.name).trim();
+          const formattedName = formatTitleCaseName(remotePlayer?.name) || fallback.name;
           const cleanDorsal = Number(remotePlayer?.dorsal) || (idx + 1);
           const cleanRole = String(remotePlayer?.role || remotePlayer?.rawRole || fallback.role || "JUG").trim();
 
           return {
             id: `p${String(idx + 1).padStart(2, "0")}`,
             dorsal: cleanDorsal,
-            name: cleanName,
+            name: formattedName,
             role: cleanRole,
             stats: { ...fallback.stats }
           };
