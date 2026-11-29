@@ -287,14 +287,14 @@
         return `
           <article class="${cardTone} rounded-xl border border-slate-200/90 px-4 py-3">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-              <!-- Nombre y apellidos + dorsal/rol en la misma fila -->
-              <div class="flex-1 min-w-0 flex flex-wrap items-center gap-3">
+              <!-- Nombre centrado arriba y posición/dorsal centrados debajo -->
+              <div class="flex-1 min-w-0 flex flex-col items-center justify-center text-center gap-1.5">
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-800">
+                  ${escapeHtml(formatTitleCaseName(player.name))}
+                </h3>
                 <span class="inline-block rounded-full bg-[#fef9c3] border border-amber-200 px-2.5 py-0.5 text-xs font-mono font-bold text-slate-800">
                   #${String(player.dorsal).padStart(2, "0")} · ${escapeHtml(player.role)}
                 </span>
-                <h3 class="text-lg sm:text-xl font-bold tracking-tight text-slate-800 truncate">
-                  ${escapeHtml(formatTitleCaseName(player.name))}
-                </h3>
               </div>
 
               <!-- Radar SVG a la derecha en la misma fila -->
