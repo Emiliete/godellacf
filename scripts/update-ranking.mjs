@@ -21,21 +21,24 @@ if (!response.ok) {
 const html = await response.text();
 const $ = cheerio.load(html);
 
-function parseTable($tbl) {
+const candidates = [];
+
+$("table").each((idx, tbl) => {
+  const $tbl = $(tbl);
+  const ths = $tbl.find("th").map((_, el) => $(el).text().replace(/\s+/g, " ").trim()).get();
+
   let posCol = 0;
   let teamCol = 1;
   let ptsCol = -1;
 
-  $tbl.find("thead tr th, tr th, thead tr td").each((idx, cell) => {
+  $tbl.find("thead tr th, tr th, thead tr td").each((cIdx, cell) => {
     const header = $(cell).text().replace(/\s+/g, " ").trim().toLowerCase();
-    if (/^(pos|posposición|puesto|#puesto|posición)$/.test(header)) posCol = idx;
-    if (/^(equipo|club)$/.test(header)) teamCol = idx;
-    if (/^(pts|ptos|puntos)$/.test(header)) ptsCol = idx;
+    if (/^(pos|posposición|puesto|#puesto|posición)$/.test(header)) posCol = cIdx;
+    if (/^(equipo|club)$/.test(header)) teamCol = cIdx;
+    if (/^(pts|ptos|puntos)$/.test(header)) ptsCol = cIdx;
   });
 
-  if (ptsCol === -1) {
-    ptsCol = 2;
-  }
+  if (ptsCol === -1) ptsCol = 2;
 
   const rows = [];
   $tbl.find("tr").each((_, tr) => {
@@ -53,30 +56,31 @@ function parseTable($tbl) {
     }
   });
 
-  const headersText = $tbl.find("th").map((_, el) => $(el).text().toLowerCase()).get().join(" ");
-  const hasRankingHeaders = /equipo/.test(headersText) && /pts|ptos|puntos/.test(headersText);
-  const hasKnownTeam = rows.some((r) => /godella|vinaròs|vinaros/i.test(r.team));
-
-  return { rows, hasRankingHeaders, hasKnownTeam };
-}
-
-let best = { rows: [], score: -1 };
-
-$("table").each((idx, tbl) => {
-  const { rows, hasRankingHeaders, hasKnownTeam } = parseTable($(tbl));
-  if (rows.length === 0) return;
-
-  let score = rows.length;
-  if (hasRankingHeaders) score += 100;
-  if (hasKnownTeam) score += 200;
-  if (idx === 0) score += 10;
-
-  if (score > best.score) {
-    best = { rows, score };
+  if (rows.length > 0) {
+    candidates.push({
+      idx,
+      ths,
+      posCol,
+      teamCol,
+      ptsCol,
+      rows
+    });
   }
 });
 
-const teams = best.rows.sort((a, b) => a.pos - b.pos);
+// Preferimos la tabla que tenga "quedan" o "recorrido" (la de clasificación/proyección de puntos)
+// o, en su defecto, la primera tabla con filas.
+const chosen =
+  candidates.find((c) => c.ths.some((h) => /quedan|recorrido/i.test(h))) ||
+  candidates[0] ||
+  null;
+
+const teams = chosen ? [...chosen.rows].sort((a, b) => a.pos - b.pos) : [];
+
+if (chosen) {
+  console.log(`Tabla elegida: ${chosen.idx} | cols(pos=${chosen.posCol}, team=${chosen.teamCol}, pts=${chosen.ptsCol}) | th=[${chosen.ths.join(", ")}]`);
+  console.log("Primeras 3 filas:", teams.slice(0, 3).map((r) => `${r.pos}:${r.team}=${r.points}`).join(" ; "));
+}
 
 console.log(`Equipos extraídos: ${teams.length}`);
 console.log("Resumen PTS:", teams.map((t) => `${t.pos}:${t.points}`).join(" | "));
