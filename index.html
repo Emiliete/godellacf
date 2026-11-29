@@ -13,6 +13,7 @@
       --muted: #6b7280;
       --accent-bg: #eef7f0;
       --accent-text: #1b6b3a;
+      --accent-border: #cce7d3;
       --godella-bg: #fff8c5;
       --godella-border: #eab308;
     }
@@ -21,9 +22,13 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      padding: 24px 16px;
+      padding: 24px 16px 48px;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -36,7 +41,7 @@
 
     .header-card {
       background: var(--accent-bg);
-      border: 1px solid #cce7d3;
+      border: 1px solid var(--accent-border);
       border-radius: 12px;
       padding: 18px 22px;
       margin-bottom: 18px;
@@ -60,6 +65,12 @@
       margin: 0;
       font-size: 1.55rem;
       line-height: 1.2;
+      color: #111827;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
       color: #111827;
     }
 
@@ -135,6 +146,7 @@
 
     .footer-bar {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
@@ -159,6 +171,150 @@
       padding: 24px;
       text-align: center;
       color: var(--muted);
+    }
+
+    .warning-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 14px 18px;
+      margin: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    /* Sección Plantilla y Radares */
+    .squad-section {
+      margin-top: 28px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .squad-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      color: #374151;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-text);
+      border-color: var(--accent-text);
+      color: #ffffff;
+    }
+
+    .squad-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 1.35fr) minmax(260px, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .squad-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .players-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .player-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #fcfdfc;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .player-card:hover {
+      border-color: #9ecfa9;
+      background: #f5fbf7;
+    }
+
+    .player-card.selected {
+      border-color: var(--accent-text);
+      background: var(--accent-bg);
+    }
+
+    .player-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .player-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #111827;
+    }
+
+    .player-dorsal {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+
+    .player-pos {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .radar-panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fafcfb;
+      text-align: center;
+    }
+
+    .radar-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 2px;
+      color: #111827;
+    }
+
+    .radar-subtitle {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    canvas#radarCanvas {
+      max-width: 100%;
+      height: auto;
     }
   </style>
 </head>
@@ -185,9 +341,52 @@
         <a href="#plantilla" class="footer-link">Ver jugadoras y radares ↓</a>
       </div>
     </div>
+
+    <section id="plantilla" class="squad-section">
+      <div class="squad-header">
+        <div>
+          <div class="competition-meta">PLANTILLA · GODELLA C.F. 'A'</div>
+          <h2>Jugadoras y Radares</h2>
+        </div>
+        <div id="roleFilters" class="filter-group">
+          <button type="button" class="filter-btn active" data-role="Todas">Todas</button>
+          <button type="button" class="filter-btn" data-role="Portería">Portería</button>
+          <button type="button" class="filter-btn" data-role="Defensa">Defensa</button>
+          <button type="button" class="filter-btn" data-role="Mediocampo">Mediocampo</button>
+          <button type="button" class="filter-btn" data-role="Delantera">Delantera</button>
+        </div>
+      </div>
+
+      <div class="squad-grid">
+        <div id="playersList" class="players-list"></div>
+        <div class="radar-panel">
+          <div id="radarPlayerName" class="radar-title">Selecciona una jugadora</div>
+          <div id="radarPlayerMeta" class="radar-subtitle">Perfil de rendimiento</div>
+          <canvas id="radarCanvas" width="320" height="320"></canvas>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
+    const AXES = ["Ritmo", "Pase", "Tiro", "Defensa", "Físico", "Táctica"];
+
+    // Datos base de plantilla para los radares (puedes editarlos o conectarlos a un JSON propio)
+    const SQUAD = [
+      { name: "Lucía Navarro", dorsal: 1, role: "Portería", stats: [65, 76, 55, 84, 78, 82] },
+      { name: "Marta Soler", dorsal: 4, role: "Defensa", stats: [74, 73, 58, 86, 81, 80] },
+      { name: "Carla Ibáñez", dorsal: 5, role: "Defensa", stats: [77, 75, 62, 83, 79, 78] },
+      { name: "Paula Ferrer", dorsal: 6, role: "Mediocampo", stats: [79, 86, 74, 72, 76, 85] },
+      { name: "Andrea Gil", dorsal: 8, role: "Mediocampo", stats: [81, 84, 77, 70, 77, 83] },
+      { name: "Sara Montes", dorsal: 10, role: "Mediocampo", stats: [83, 85, 80, 66, 74, 84] },
+      { name: "Elena Pastor", dorsal: 7, role: "Delantera", stats: [87, 76, 84, 54, 78, 76] },
+      { name: "Nuria Cuesta", dorsal: 9, role: "Delantera", stats: [84, 74, 86, 52, 82, 75] },
+      { name: "Alba Romero", dorsal: 11, role: "Delantera", stats: [88, 78, 81, 56, 76, 77] }
+    ];
+
+    let activeRole = "Todas";
+    let selectedPlayer = SQUAD[3];
+
     function formatUpdatedDate(isoString) {
       if (!isoString) return "";
       const date = new Date(isoString);
@@ -202,6 +401,15 @@
       });
     }
 
+    function isDisciplinePayload(data) {
+      const headers = Array.isArray(data.headers) ? data.headers.map((h) => String(h).toLowerCase()) : [];
+      const hasDisciplineHeaders = headers.some((h) =>
+        /^(am\.?|doble|roja|por partido)$/.test(h)
+      );
+      const hasPtsHeader = headers.some((h) => /^(pts|ptos|puntos)$/.test(h));
+      return hasDisciplineHeaders && !hasPtsHeader;
+    }
+
     function getColumns(data) {
       if (Array.isArray(data.headers) && data.headers.length > 0) {
         return data.headers;
@@ -211,7 +419,7 @@
         const keys = Object.keys(firstTeam.columns);
         if (keys.length > 0) return keys;
       }
-      return ["Pos", "Equipo", "Pts"];
+      return ["Pos", "Equipo", "PTS"];
     }
 
     function getCellValue(team, col, idx) {
@@ -231,7 +439,6 @@
     }
 
     function renderFullRanking(data, containerEl) {
-      const cols = getColumns(data);
       const teams = Array.isArray(data.teams) ? data.teams : [];
 
       if (teams.length === 0) {
@@ -239,6 +446,20 @@
         containerEl.textContent = "No hay equipos disponibles en ranking.json.";
         return;
       }
+
+      if (isDisciplinePayload(data)) {
+        containerEl.className = "";
+        containerEl.innerHTML = `
+          <div class="warning-banner">
+            <strong>Aviso:</strong> El archivo <code>ranking.json</code> actual contiene datos de tarjetas/disciplina
+            (<code>PJ, Am., Doble, Roja, Por partido</code>) y no la tabla de clasificación con <strong>PTS</strong>.
+            Se oculta para no mostrar datos erróneos hasta que el <em>scraper</em> capture la tabla general.
+          </div>
+        `;
+        return;
+      }
+
+      const cols = getColumns(data);
 
       const theadHtml = `
         <thead>
@@ -307,6 +528,134 @@
       }
     }
 
+    function drawRadar(player) {
+      const canvas = document.getElementById("radarCanvas");
+      const titleEl = document.getElementById("radarPlayerName");
+      const metaEl = document.getElementById("radarPlayerMeta");
+      if (!canvas || !player) return;
+
+      titleEl.textContent = player.name;
+      metaEl.textContent = `#${player.dorsal} · ${player.role}`;
+
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+      const maxR = Math.min(w, h) * 0.34;
+      const n = AXES.length;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // Rings
+      for (let level = 1; level <= 5; level++) {
+        const r = (maxR * level) / 5;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+          const x = cx + r * Math.cos(angle);
+          const y = cy + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = "#e5e7eb";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // Axes and labels
+      ctx.font = "600 12px system-ui, sans-serif";
+      ctx.fillStyle = "#374151";
+      for (let i = 0; i < n; i++) {
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const xEnd = cx + maxR * Math.cos(angle);
+        const yEnd = cy + maxR * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(xEnd, yEnd);
+        ctx.strokeStyle = "#d1d5db";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        const labelR = maxR + 22;
+        const lx = cx + labelR * Math.cos(angle);
+        const ly = cy + labelR * Math.sin(angle);
+        ctx.textAlign = Math.abs(Math.cos(angle)) < 0.15 ? "center" : Math.cos(angle) > 0 ? "left" : "right";
+        ctx.textBaseline = "middle";
+        ctx.fillText(AXES[i], lx, ly);
+      }
+
+      // Player polygon
+      ctx.beginPath();
+      player.stats.forEach((val, i) => {
+        const clamped = Math.max(0, Math.min(100, val));
+        const r = (maxR * clamped) / 100;
+        const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(27, 107, 58, 0.24)";
+      ctx.fill();
+      ctx.strokeStyle = "#1b6b3a";
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+    }
+
+    function renderSquad() {
+      const listEl = document.getElementById("playersList");
+      if (!listEl) return;
+
+      const filtered = activeRole === "Todas"
+        ? SQUAD
+        : SQUAD.filter((p) => p.role === activeRole);
+
+      if (filtered.length > 0 && !filtered.some((p) => p.name === selectedPlayer?.name)) {
+        selectedPlayer = filtered[0];
+      }
+
+      listEl.innerHTML = filtered
+        .map((player) => {
+          const isSelected = player.name === selectedPlayer?.name;
+          return `
+            <div class="player-card ${isSelected ? "selected" : ""}" data-name="${player.name}">
+              <div class="player-top">
+                <span class="player-name">${player.name}</span>
+                <span class="player-dorsal">#${player.dorsal}</span>
+              </div>
+              <div class="player-pos">${player.role}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      listEl.querySelectorAll(".player-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const found = SQUAD.find((p) => p.name === card.dataset.name);
+          if (found) {
+            selectedPlayer = found;
+            renderSquad();
+          }
+        });
+      });
+
+      drawRadar(selectedPlayer);
+    }
+
+    document.querySelectorAll("#roleFilters .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#roleFilters .filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRole = btn.dataset.role;
+        renderSquad();
+      });
+    });
+
+    renderSquad();
     loadRanking();
   </script>
 </body>
