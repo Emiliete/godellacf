@@ -37,23 +37,28 @@ function extractTeamsFromHtml(html) {
       .get();
     const thsLower = ths.map((h) => h.toLowerCase());
 
-    const isCardsTable = thsLower.some((h) =>
-      /^(am\.?|doble|roja|por partido)$/.test(h)
-    );
-    if (isCardsTable) return;
+    // Descartar explícitamente tablas de tarjetas / disciplina
+    if (thsLower.some((h) => /^(am\.?|doble|roja|por partido)$/.test(h))) {
+      return;
+    }
 
-    let posCol = 0;
-    let teamCol = 1;
+    let posCol = -1;
+    let teamCol = -1;
     let ptsCol = -1;
+    let pjCol = -1;
 
     $tbl.find("thead tr th, tr th, thead tr td").each((cIdx, cell) => {
       const header = $(cell).text().replace(/\s+/g, " ").trim().toLowerCase();
       if (/^(pos|posposición|puesto|#puesto|posición)$/.test(header)) posCol = cIdx;
       if (/^(equipo|club)$/.test(header)) teamCol = cIdx;
       if (/^(pts|ptos|puntos)$/.test(header)) ptsCol = cIdx;
+      if (/^pj$/.test(header)) pjCol = cIdx;
     });
 
-    if (ptsCol === -1) ptsCol = 2;
+    // Exigimos que exista una columna real de Pts y que no coincida con PJ
+    if (ptsCol === -1 || ptsCol === pjCol) return;
+    if (posCol === -1) posCol = 0;
+    if (teamCol === -1) teamCol = 1;
 
     const rows = [];
     $tbl.find("tr").each((_, tr) => {
@@ -74,11 +79,9 @@ function extractTeamsFromHtml(html) {
     if (rows.length === 0) return;
 
     let score = rows.length;
-    if (idx === 0) score += 100;
-    if (thsLower.some((h) => /quedan|recorrido|máx\.?|max\.?/.test(h))) score += 200;
-    if (thsLower.some((h) => /^(pts|ptos|puntos)$/.test(h)) && !thsLower.includes("pj")) {
-      score += 500;
-    }
+    if (idx === 0) score += 200;
+    if (thsLower.some((h) => /quedan|recorrido|máx\.?|max\.?/.test(h))) score += 300;
+    if (!thsLower.includes("pj") && !thsLower.includes("dg")) score += 200;
 
     candidates.push({
       idx,
@@ -113,7 +116,7 @@ for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
   }
 
   if (attempt < MAX_ATTEMPTS) {
-    console.warn(`Intento ${attempt}/${MAX_ATTEMPTS} sin filas válidas; reintentando...`);
+    console.warn(`Intento ${attempt}/${MAX_ATTEMPTS} sin tabla válida de Pts; reintentando...`);
     await sleep(1500);
   }
 }
@@ -129,7 +132,7 @@ console.log("Resumen PTS:", teams.map((t) => `${t.pos}:${t.points}`).join(" | ")
 
 if (teams.length === 0) {
   console.warn(
-    "No se obtuvieron filas válidas tras los reintentos; se conserva ranking.json anterior sin fallar."
+    "No se encontró tabla con columna Pts válida tras los reintentos; se conserva ranking.json anterior sin fallar."
   );
   process.exit(0);
 }
