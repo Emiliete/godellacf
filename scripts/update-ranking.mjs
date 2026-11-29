@@ -37,7 +37,6 @@ function extractTeamsFromHtml(html) {
       .get();
     const thsLower = ths.map((h) => h.toLowerCase());
 
-    // Descartar explícitamente tablas de tarjetas / disciplina
     if (thsLower.some((h) => /^(am\.?|doble|roja|por partido)$/.test(h))) {
       return;
     }
@@ -55,7 +54,6 @@ function extractTeamsFromHtml(html) {
       if (/^pj$/.test(header)) pjCol = cIdx;
     });
 
-    // Exigimos que exista una columna real de Pts y que no coincida con PJ
     if (ptsCol === -1 || ptsCol === pjCol) return;
     if (posCol === -1) posCol = 0;
     if (teamCol === -1) teamCol = 1;
@@ -116,7 +114,7 @@ for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
   }
 
   if (attempt < MAX_ATTEMPTS) {
-    console.warn(`Intento ${attempt}/${MAX_ATTEMPTS} sin tabla válida de Pts; reintentando...`);
+    console.warn(`Intento ${attempt}/${MAX_ATTEMPTS} sin tabla válida de PTS; reintentando...`);
     await sleep(1500);
   }
 }
@@ -132,7 +130,7 @@ console.log("Resumen PTS:", teams.map((t) => `${t.pos}:${t.points}`).join(" | ")
 
 if (teams.length === 0) {
   console.warn(
-    "No se encontró tabla con columna Pts válida tras los reintentos; se conserva ranking.json anterior sin fallar."
+    "No se encontró tabla con columna PTS válida tras los reintentos; se conserva ranking.json anterior sin fallar."
   );
   process.exit(0);
 }
