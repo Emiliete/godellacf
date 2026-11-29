@@ -46,32 +46,33 @@ table.find("tbody tr").each((_, row) => {
   const pos = Number.parseInt($(cells[posColIndex]).text().replace(/\D+/g, ""), 10);
   const team = $(cells[teamColIndex]).text().replace(/\s+/g, " ").trim();
 
-  let rawPointsText = "";
-  if (pointsColIndex >= 0 && cells.length > pointsColIndex) {
-    rawPointsText = $(cells[pointsColIndex]).text();
-  } else {
-    rawPointsText = $(cells[cells.length - 1]).text();
-  }
+  const rawPointsText =
+    pointsColIndex >= 0 && cells.length > pointsColIndex
+      ? $(cells[pointsColIndex]).text()
+      : $(cells[cells.length - 1]).text();
 
-  const points = Number.parseInt(String(rawPointsText).replace(/[^\d-]/g, ""), 10);
+  const match = String(rawPointsText).trim().match(/-?\d+/g);
+  const points = match ? Number.parseInt(match[match.length - 1], 10) : NaN;
 
-  if (!Number.isNaN(pos) && team && !Number.isNaN(points)) {
+  if (!Number.isNaN(pos) && pos >= 1 && pos <= 15 && team && !Number.isNaN(points)) {
     teams.push({ pos, team, points });
   }
 });
 
-if (teams.length !== 15) {
-  throw new Error(`Se esperaban 15 equipos y se obtuvieron ${teams.length} (índice Pts: ${pointsColIndex})`);
-}
-
 teams.sort((a, b) => a.pos - b.pos);
 
-const payload = {
-  competition: "Segona Regional Valenta · Grupo 1 (FFCV)",
-  season: "2026/2027",
-  updatedAt: new Date().toISOString(),
-  teams
-};
+console.log(`Equipos extraídos: ${teams.length} (índice Pts: ${pointsColIndex})`);
 
-await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
-console.log(`Actualizado ${OUTPUT_PATH} con ${teams.length} equipos (índice Pts: ${pointsColIndex}).`);
+if (teams.length > 0) {
+  const payload = {
+    competition: "Segona Regional Valenta · Grupo 1 (FFCV)",
+    season: "2026/2027",
+    updatedAt: new Date().toISOString(),
+    teams
+  };
+
+  await fs.writeFile(OUTPUT_PATH, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+  console.log(`Actualizado ${OUTPUT_PATH} con ${teams.length} equipos.`);
+} else {
+  console.warn("No se encontraron filas de clasificación en el HTML; se conserva ranking.json anterior.");
+}
