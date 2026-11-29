@@ -21,31 +21,62 @@ if (!response.ok) {
 const html = await response.text();
 const $ = cheerio.load(html);
 
-let teams = [];
+function parseTable($tbl) {
+  let posCol = 0;
+  let teamCol = 1;
+  let ptsCol = -1;
 
-$("table").each((_, tbl) => {
-  if (teams.length >= 10) return;
+  $tbl.find("thead tr th, tr th, thead tr td").each((idx, cell) => {
+    const header = $(cell).text().replace(/\s+/g, " ").trim().toLowerCase();
+    if (/^(pos|posposición|puesto|#puesto|posición)$/.test(header)) posCol = idx;
+    if (/^(equipo|club)$/.test(header)) teamCol = idx;
+    if (/^(pts|ptos|puntos)$/.test(header)) ptsCol = idx;
+  });
 
-  const candidate = [];
-  $(tbl).find("tr").each((__, tr) => {
+  if (ptsCol === -1) {
+    ptsCol = 2;
+  }
+
+  const rows = [];
+  $tbl.find("tr").each((_, tr) => {
     const tds = $(tr).find("td");
-    if (tds.length < 3) return;
+    if (tds.length <= Math.max(posCol, teamCol, ptsCol)) return;
 
-    const pos = Number.parseInt($(tds[0]).text().replace(/\D+/g, ""), 10);
-    const team = $(tds[1]).text().replace(/\s+/g, " ").trim();
-    const points = Number.parseInt($(tds[2]).text().replace(/[^\d-]/g, ""), 10);
+    const pos = Number.parseInt($(tds[posCol]).text().replace(/\D+/g, ""), 10);
+    const team = $(tds[teamCol]).text().replace(/\s+/g, " ").trim();
+    const rawPts = $(tds[ptsCol]).text().trim();
+    const match = rawPts.match(/-?\d+/g);
+    const points = match ? Number.parseInt(match[match.length - 1], 10) : NaN;
 
     if (!Number.isNaN(pos) && pos >= 1 && pos <= 20 && team && !Number.isNaN(points)) {
-      candidate.push({ pos, team, points });
+      rows.push({ pos, team, points });
     }
   });
 
-  if (candidate.length > teams.length) {
-    teams = candidate;
+  const headersText = $tbl.find("th").map((_, el) => $(el).text().toLowerCase()).get().join(" ");
+  const hasRankingHeaders = /equipo/.test(headersText) && /pts|ptos|puntos/.test(headersText);
+  const hasKnownTeam = rows.some((r) => /godella|vinaròs|vinaros/i.test(r.team));
+
+  return { rows, hasRankingHeaders, hasKnownTeam };
+}
+
+let best = { rows: [], score: -1 };
+
+$("table").each((idx, tbl) => {
+  const { rows, hasRankingHeaders, hasKnownTeam } = parseTable($(tbl));
+  if (rows.length === 0) return;
+
+  let score = rows.length;
+  if (hasRankingHeaders) score += 100;
+  if (hasKnownTeam) score += 200;
+  if (idx === 0) score += 10;
+
+  if (score > best.score) {
+    best = { rows, score };
   }
 });
 
-teams.sort((a, b) => a.pos - b.pos);
+const teams = best.rows.sort((a, b) => a.pos - b.pos);
 
 console.log(`Equipos extraídos: ${teams.length}`);
 console.log("Resumen PTS:", teams.map((t) => `${t.pos}:${t.points}`).join(" | "));
