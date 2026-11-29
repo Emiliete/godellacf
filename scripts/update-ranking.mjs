@@ -26,8 +26,8 @@ let pointsColIndex = -1;
 let posColIndex = 0;
 let teamColIndex = 1;
 
-table.find("thead tr th, tr th").each((idx, th) => {
-  const headerText = $(th).text().replace(/\s+/g, " ").trim().toLowerCase();
+table.find("thead tr th, tr th, thead tr td").each((idx, cell) => {
+  const headerText = $(cell).text().replace(/\s+/g, " ").trim().toLowerCase();
   if (/^(pos|puesto|posición)$/.test(headerText)) {
     posColIndex = idx;
   } else if (/^(equipo|club)$/.test(headerText)) {
@@ -50,14 +50,7 @@ table.find("tbody tr").each((_, row) => {
   if (pointsColIndex >= 0 && cells.length > pointsColIndex) {
     rawPointsText = $(cells[pointsColIndex]).text();
   } else {
-    // Respaldo: si no hay cabecera explícita, toma la última celda numérica
-    for (let i = cells.length - 1; i >= 2; i--) {
-      const candidate = $(cells[i]).text().trim();
-      if (/^-?\d+$/.test(candidate)) {
-        rawPointsText = candidate;
-        break;
-      }
-    }
+    rawPointsText = $(cells[cells.length - 1]).text();
   }
 
   const points = Number.parseInt(String(rawPointsText).replace(/[^\d-]/g, ""), 10);
@@ -68,7 +61,7 @@ table.find("tbody tr").each((_, row) => {
 });
 
 if (teams.length !== 15) {
-  throw new Error(`Se esperaban 15 equipos y se obtuvieron ${teams.length} (columna Pts detectada: ${pointsColIndex})`);
+  throw new Error(`Se esperaban 15 equipos y se obtuvieron ${teams.length} (índice Pts: ${pointsColIndex})`);
 }
 
 teams.sort((a, b) => a.pos - b.pos);
