@@ -1,4 +1,4 @@
-name: Update Segona Regional Valenta Ranking
+name: Update Segona Regional Valenta Ranking and Squad
 
 on:
   schedule:
@@ -9,14 +9,14 @@ permissions:
   contents: write
 
 jobs:
-  update-ranking:
+  update-ranking-and-squad:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: "npm"
@@ -29,19 +29,20 @@ jobs:
           RANKING_SOURCE_URL: ${{ secrets.RANKING_SOURCE_URL }}
         run: node scripts/update-ranking.mjs
 
-      - name: Commit and push ranking.json if changed
+      - name: Run squad scraper script
+        env:
+          SQUAD_SOURCE_URL: ${{ secrets.SQUAD_SOURCE_URL }}
+          RANKING_SOURCE_URL: ${{ secrets.RANKING_SOURCE_URL }}
+        run: node scripts/update-squad.mjs
+
+      - name: Commit and push updated JSON files if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ranking.json
+          git add ranking.json squad.json
           if git diff --staged --quiet; then
-            echo "No changes detected in ranking.json."
+            echo "No changes detected in ranking.json or squad.json."
           else
-            git commit -m "chore: update Godella CF A group ranking"
+            git commit -m "chore: update Godella CF A ranking and squad"
             git push
           fi
-          
-      - name: Fetch and parse squad
-        env:
-          SQUAD_SOURCE_URL: ${{ secrets.SQUAD_SOURCE_URL }}
-        run: node scripts/update-squad.mjs
