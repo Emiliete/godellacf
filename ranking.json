@@ -1,7 +1,7 @@
 {
   "competition": "Segona Regional Valenta · Grupo 1 (FFCV)",
   "season": "2026/2027",
-  "updatedAt": "2026-11-29T01:44:16.629Z",
+  "updatedAt": "2026-11-29T02:21:02.513Z",
   "teams": [
     {
       "pos": 1,
@@ -16,47 +16,47 @@
     {
       "pos": 3,
       "team": "Moncofa F.C.",
-      "points": 125
+      "points": 4
     },
     {
       "pos": 4,
       "team": "C.F. Femení Cabanyal",
-      "points": 15
+      "points": 2
     },
     {
       "pos": 5,
       "team": "C.D. Serranos Valencia",
-      "points": 167
+      "points": 3
     },
     {
       "pos": 6,
       "team": "C.E. Vila D'Onda",
-      "points": 18
+      "points": 5
     },
     {
       "pos": 7,
       "team": "Torrefiel Ath. C.E. 'A'",
-      "points": 2
+      "points": 3
     },
     {
       "pos": 8,
       "team": "Tavernes Blanques C.F. 'C'",
-      "points": 2
+      "points": 5
     },
     {
       "pos": 9,
       "team": "Sporttime Femení Vila-real C.F.",
-      "points": 2
+      "points": 5
     },
     {
       "pos": 10,
       "team": "Estivella C.F.",
-      "points": 233
+      "points": 3
     },
     {
       "pos": 11,
       "team": "Sp. Benimaclet C.F. 'A'",
-      "points": 25
+      "points": 2
     },
     {
       "pos": 12,
@@ -71,12 +71,12 @@
     {
       "pos": 14,
       "team": "Biensa C.F. 'A'",
-      "points": 333
+      "points": 6
     },
     {
       "pos": 15,
       "team": "C.D. Amazonas Cóndor 'A'",
-      "points": 36
+      "points": 5
     }
   ]
 }
