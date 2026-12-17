@@ -2,7 +2,7 @@
   "team": "Godella C.F. 'A'",
   "competition": "Segona Regional Valenta · Grupo 1 (FFCV)",
   "season": "2026/2027",
-  "updatedAt": "2026-12-15T14:52:22.088Z",
+  "updatedAt": "2026-12-17T23:15:02.361Z",
   "players": [
     {
       "id": "p01",
@@ -36,102 +36,96 @@
     },
     {
       "id": "p06",
-      "dorsal": 19,
-      "name": "XENIA JULISSA FLORES NUÑE",
-      "rawRole": "Medio centro"
-    },
-    {
-      "id": "p07",
       "dorsal": 10,
       "name": "ANABEL GARCIA LAZARO",
       "rawRole": "Delantero/a"
     },
     {
-      "id": "p08",
+      "id": "p07",
       "dorsal": 18,
       "name": "CLAUDIA MILENA GARCIA PETIT MONSERRAT",
       "rawRole": "Central"
     },
     {
-      "id": "p09",
+      "id": "p08",
       "dorsal": 14,
       "name": "BELEN HERRERO GUARNIDO",
       "rawRole": "Medio derecho"
     },
     {
-      "id": "p10",
+      "id": "p09",
       "dorsal": 17,
       "name": "GLADIS OUDELEY LÓPEZ GUEVARA",
       "rawRole": "Extremo izquierdo"
     },
     {
-      "id": "p11",
+      "id": "p10",
       "dorsal": 6,
       "name": "ISABEL MC DONAGH PONS",
       "rawRole": "Lateral derecho"
     },
     {
-      "id": "p12",
+      "id": "p11",
       "dorsal": 5,
       "name": "NEREA MORA GIL",
-      "rawRole": "Central"
+      "rawRole": "Medio Izquierdo"
     },
     {
-      "id": "p13",
-      "dorsal": 18,
+      "id": "p12",
+      "dorsal": 23,
       "name": "CARLA MORENO GARAÑANA",
       "rawRole": "Medio centro"
     },
     {
-      "id": "p14",
+      "id": "p13",
       "dorsal": 20,
       "name": "ANDREA OVIEDO SANZ",
       "rawRole": "Medio centro"
     },
     {
-      "id": "p15",
+      "id": "p14",
       "dorsal": 13,
       "name": "NADINE QUINTANILLA LAGUNA",
       "rawRole": "Medio Izquierdo"
     },
     {
-      "id": "p16",
+      "id": "p15",
       "dorsal": 25,
       "name": "MELANIE ROMAN FERNANDEZ",
       "rawRole": "Delantero/a"
     },
     {
-      "id": "p17",
+      "id": "p16",
       "dorsal": 31,
       "name": "NURIA ROMERO YUSTE",
       "rawRole": "Delantero/a"
     },
     {
-      "id": "p18",
+      "id": "p17",
       "dorsal": 13,
       "name": "ALBA ROSELLO GARCIA",
       "rawRole": "Lateral derecho"
     },
     {
-      "id": "p19",
+      "id": "p18",
       "dorsal": 11,
       "name": "GUADALUPE RUIZ DE LA TORRE",
       "rawRole": "Medio centro"
     },
     {
-      "id": "p20",
+      "id": "p19",
       "dorsal": 21,
       "name": "SARA VALDIVIA NAVARRO",
       "rawRole": "Lateral izquierdo"
     },
     {
-      "id": "p21",
+      "id": "p20",
       "dorsal": 77,
       "name": "PAULINE MARIE EMMANUELLE VILA",
-      "rawRole": "Medio centro"
+      "rawRole": "Delantero/a"
     },
     {
-      "id": "p22",
+      "id": "p21",
       "dorsal": 2,
       "name": "SILVIA VITINI PALANCA",
       "rawRole": "Lateral izquierdo"
